@@ -56,6 +56,27 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public_html
 
 ## Размещение на dhost
 
+### Docker Compose и Traefik
+
+Каждый сайт обслуживает свой контейнер Caddy на внутреннем порту 8080. В образ попадают файлы одного домена. На общем сервере уже должны быть сеть `traefik-public`, точка входа `websecure` и резолвер сертификатов `letsencrypt`. Проверьте, что DNS указывает на этот сервер и у домена нет другого действующего маршрута. Конфигурация охватывает только `hinp.org` и `htf.network`, без `www`.
+
+В Portainer для Docker Standalone используйте стек `hinp`, источник Git, публичный репозиторий `https://github.com/tulubyev/hinp.git`, ветку `refs/heads/main` и файл `compose.yaml`. Для этого способа нужна поддержка локальной сборки Dockerfile из клона репозитория.
+
+Для запуска через консоль из проверенной копии репозитория выполните следующие команды.
+
+```sh
+docker network inspect traefik-public --format '{{.Name}}'
+docker compose -p hinp config --quiet
+docker compose -p hinp up -d --build --wait hinp htf
+docker compose -p hinp ps
+curl --fail --silent --show-error https://hinp.org/ | grep -F '<title>HInP'
+curl --fail --silent --show-error https://htf.network/ | grep -F '<title>Федерация'
+```
+
+Если DNS готов только для одного домена, укажите в команде запуска только соответствующий сервис (`hinp` или `htf`). Чтобы отключить новую публикацию одного сайта из консоли, выполните `docker compose -p hinp stop hinp` или `docker compose -p hinp stop htf` в той же папке. Для возврата к предыдущей версии пересоберите сервис из её коммита.
+
+### Отдельные архивы для статического хостинга
+
 Для каждого домена используется своя корневая папка. Запустите из корня проекта команду `python3 tools/package_sites.py`. Она проверит исходники, заменит переходы между сайтами на ссылки HTTPS в копиях страниц и соберёт два архива.
 
 | Домен | Архив |

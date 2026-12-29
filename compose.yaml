@@ -1,0 +1,52 @@
+x-static: &static
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  networks: [traefik-public]
+  healthcheck:
+    test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 5s
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "2"
+
+services:
+  hinp:
+    <<: *static
+    build:
+      context: .
+      args:
+        SITE: hinp.org
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: traefik-public
+      traefik.http.routers.hinp-org.rule: "Host(`hinp.org`)"
+      traefik.http.routers.hinp-org.entrypoints: websecure
+      traefik.http.routers.hinp-org.tls.certresolver: letsencrypt
+      traefik.http.routers.hinp-org.service: hinp-org
+      traefik.http.services.hinp-org.loadbalancer.server.port: "8080"
+
+  htf:
+    <<: *static
+    build:
+      context: .
+      args:
+        SITE: htf.network
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: traefik-public
+      traefik.http.routers.htf-network.rule: "Host(`htf.network`)"
+      traefik.http.routers.htf-network.entrypoints: websecure
+      traefik.http.routers.htf-network.tls.certresolver: letsencrypt
+      traefik.http.routers.htf-network.service: htf-network
+      traefik.http.services.htf-network.loadbalancer.server.port: "8080"
+
+networks:
+  traefik-public:
+    external: true
