@@ -1,98 +1,45 @@
-# HInP · Human Internet Protocol
+# HTF · Human Trust Federation
 
-**Сайты hinp.org и htf.network (Федерация центров доверия) · версия 0.1**
+[English](https://htf.network/) · [Русский](https://htf.network/ru/) · [Homo Sapience](https://homosapience.org/)
 
-HInP описывает, как получатель решает, разрешить ли конкретное действие человеку, агенту с поручением или автоматической службе. В первом варианте сообщения передаются поверх HTTPS. Цвет помогает прочитать решение. Полномочия определяют подтверждения и правила получателя.
+Демонстрация полномочий центров доверия, каталог, манифест, проект устава и форма подготовки обращения. Устав предложен для обсуждения. Обращения формируются локально.
 
-На сайте можно разрешить агенту найти яхту, потребовать отдельного согласия на бронь и оставить оплату за человеком. В примере Федерации можно проверить, почему клуб вправе подтвердить членство, а согласие на оплату может дать только клиент.
-
-## От Homo Sapience к Федерации
-
-| Площадка | Задача | Материалы |
+| Документ | English | Русский |
 | --- | --- | --- |
-| Homo Sapience | Участие человека и поручение агенту | [Манифест](https://homosapience.org/en/manifest) · [Agent Passport](https://homosapience.org/en/agent-passport) |
-| HInP | Условия доступа, роли, ответы и отзыв поручения | [Код сайта](public_html/index.html) · [White Paper 0.1, PDF](public_html/HInP-White-Paper-RU-0.1.pdf) |
-| Human Trust Federation | Кто подтверждает факт, кто проводит аудит и куда обращаться при ошибке | [Код сайта](public_html/federation/index.html) · [Манифест](public_html/federation/HTF-Manifest-RU.pdf) · [Проект устава](public_html/federation/HTF-Charter-RU.pdf) |
+| Манифест | [PDF](public_html/HTF-Manifest-EN.pdf) · [DOCX](public_html/HTF-Manifest-EN.docx) | [PDF](public_html/HTF-Manifest-RU.pdf) · [DOCX](public_html/HTF-Manifest-RU.docx) |
+| Проект устава | [PDF](public_html/HTF-Charter-EN.pdf) · [DOCX](public_html/HTF-Charter-EN.docx) | [PDF](public_html/HTF-Charter-RU.pdf) · [DOCX](public_html/HTF-Charter-RU.docx) |
 
-[Карта сайтов и этапы запуска, PDF](docs/HInP-HTF-Site-Map-RU.pdf) · [Карта в Word](docs/HInP-HTF-Site-Map-RU.docx) · [HInP в SVG](brand/HInP.svg) · [HInP в PNG](brand/HInP.png) · [Логотип HTF](brand/HTF.png)
+[Human Internet Protocol](https://hinp.org/) описывает условия доступа и решения получателя. История до разделения сохранена в [исходном проекте](https://github.com/tulubyev/hinp/tree/c81b6d08a92fd6d1addb95bf4ea00c918e7472d3/public_html/federation).
 
-Это статические демонстрации. Они работают в браузере с вымышленными данными. Удостоверения не выдаются, подписи не проверяются, обращения не отправляются. Устав предложен для обсуждения добровольного пилота. Юрисдикция и правовая форма остаются открытыми.
+Сайт статический. Примеры работают в браузере с вымышленными данными. Удостоверения не выдаются, подписи не проверяются. Английская и русская страницы используют общие стили, шрифты и JavaScript внутри этого проекта.
 
-## English editions
+## Локальная проверка
 
-[HInP](https://hinp.org/) and the [Human Trust Federation](https://htf.network/) open in English by default. Russian editions are available at [hinp.org/ru/](https://hinp.org/ru/) and [htf.network/ru/](https://htf.network/ru/). The language switch keeps the selected section. All demos and text downloads run in the browser.
-
-- [White Paper 0.1](public_html/HInP-White-Paper-EN-0.1.pdf)
-- [Manifesto](public_html/federation/HTF-Manifest-EN.pdf) and [draft charter](public_html/federation/HTF-Charter-EN.pdf)
-
-По умолчанию сайты открываются на английском. Русские страницы находятся в подпапках `ru/` каждого сайта. Оба языка используют общие стили, шрифты и логику примеров. Проверки и упаковка охватывают четыре страницы, переходы между сайтами и документы. При размещении необходимо сохранить папку `ru/` в обоих архивах.
-
-## Локальный просмотр
-
-Откройте `public_html/index.html` в браузере. Для проверки адресов как на хостинге выполните из корня проекта команду с Python 3.
+Из корня репозитория запустите команды с Python 3. Для проверки синтаксиса JS нужен Node.js.
 
 ```sh
+python3 tools/check_site.py
+python3 tools/package_site.py
 python3 -m http.server 8080 --bind 127.0.0.1 --directory public_html
 ```
 
-Перейдите на [главную HInP](http://127.0.0.1:8080/) или [страницу Федерации](http://127.0.0.1:8080/federation/). Сборка и установка пакетов не требуются.
+Откройте [английскую страницу](http://127.0.0.1:8080/) и [русскую страницу](http://127.0.0.1:8080/ru/). Переход на hinp.org ведёт на публичный сайт в том же языке. При добавлении публичных файлов обновите список FILES в скрипте упаковки. Для обычного хостинга распакуйте `dist/htf.network.zip` в корень домена.
 
-## Навигация по доменам
+## Docker Compose
 
-| Адрес | Раздел |
-| --- | --- |
-| `hinp.org/#demo` | Действия агента, сумма, согласие, срок, отзыв и проверка ответа |
-| `hinp.org/#protocol` | Восемь цветовых меток и правила входа и выхода |
-| `hinp.org/#origin` | История от Homo Sapience и Agent Passport до HTF |
-| `hinp.org/#docs` | White Paper и пример сообщения |
-| `hinp.org/#pilot` | Контрольный список испытаний для двух доменов |
-| `htf.network/#centres` | Учебный каталог и область полномочий центра |
-| `htf.network/#manifest` | Слоган «Доверие можно проверить» и шесть обязательств |
-| `htf.network/#rules` | 16 статей проекта устава, PDF и редактируемый DOCX |
-| `htf.network/#appeal` | Выбор адресата и текст обращения для скачивания |
-| `htf.network/#join` | Условия пилота для четырёх ролей |
-| `htf.network/#history` | Связь с Homo Sapience и HInP |
-
-## Проверка перед публикацией
-
-Выполните `python3 tools/check_site.py` из корня проекта. Скрипт проверяет ссылки на локальные файлы и разделы, подключение шрифтов, навигацию и документы. При наличии Node.js он также проверяет синтаксис JavaScript.
-
-1. В примере HInP подтвердите заявку на 1 800 евро. Решение изменится с жёлтого на зелёное. Измените цену, чтобы убедиться, что для новой суммы требуется отдельное согласие.
-2. Попробуйте превысить лимит в 2 000 евро, отозвать поручение или оплатить бронь за клиента. Во всех трёх случаях последует отказ.
-3. Выберите ответ от другого отправителя, повторный или просроченный ответ. Каждый из них должен быть отклонён.
-4. На странице HTF проверьте членство в клубе и разрешение на оплату. Приостановите признание клуба и проверьте членство ещё раз.
-5. Проверьте раскрытие меню на телефоне, скачивание документов, шаблон обращения и сохранение списков в TXT.
-
-## Размещение на dhost
-
-### Docker Compose и Traefik
-
-Каждый сайт обслуживает свой контейнер Caddy на внутреннем порту 8080. В образ попадают файлы одного домена. На общем сервере уже должны быть сеть `traefik-public`, точка входа `websecure` и резолвер сертификатов `letsencrypt`. Проверьте, что DNS указывает на этот сервер и у домена нет другого действующего маршрута. Конфигурация охватывает только `hinp.org` и `htf.network`, без `www`.
-
-В Portainer для Docker Standalone используйте стек `hinp`, источник Git, публичный репозиторий `https://github.com/tulubyev/hinp.git`, ветку `refs/heads/main` и файл `compose.yaml`. Для этого способа нужна поддержка локальной сборки Dockerfile из клона репозитория.
-
-Для запуска через консоль из проверенной копии репозитория выполните следующие команды.
+Один сервис `htf`, Caddy на внутреннем порту 8080. Нужны внешняя сеть `traefik-public`, точка входа `websecure` и резолвер `letsencrypt`. Проверьте конфигурацию и соберите образ заранее.
 
 ```sh
-docker network inspect traefik-public --format '{{.Name}}'
-docker compose -p hinp config --quiet
-docker compose -p hinp up -d --build --wait hinp htf
-docker compose -p hinp ps
-curl --fail --silent --show-error https://hinp.org/ | grep -F '<title>HInP'
-curl --fail --silent --show-error https://htf.network/ | grep -F '<title>Федерация'
+docker compose -p htf config --quiet
+docker compose -p htf build htf
 ```
 
-Если DNS готов только для одного домена, укажите в команде запуска только соответствующий сервис (`hinp` или `htf`). Чтобы отключить новую публикацию одного сайта из консоли, выполните `docker compose -p hinp stop hinp` или `docker compose -p hinp stop htf` в той же папке. Для возврата к предыдущей версии пересоберите сервис из её коммита.
+При первом переносе согласуйте остановку прежнего маршрута для htf.network. Два маршрута одного домена одновременно не запускайте. Для самостоятельного запуска после переноса используйте следующие команды.
 
-### Отдельные архивы для статического хостинга
+```sh
+docker compose -p htf up -d --no-build --wait htf
+curl -fsS https://htf.network/ | grep -F '<html lang="en">'
+curl -fsS https://htf.network/ru/ | grep -F '<html lang="ru">'
+```
 
-Для каждого домена используется своя корневая папка. Запустите из корня проекта команду `python3 tools/package_sites.py`. Она проверит исходники, заменит переходы между сайтами на ссылки HTTPS в копиях страниц и соберёт два архива.
-
-| Домен | Архив |
-| --- | --- |
-| hinp.org | `dist/hinp.org.zip` |
-| htf.network | `dist/htf.network.zip` |
-
-Убедитесь, что для каждого домена настроены DNS и сертификат HTTPS. Перед заменой файлов сохраните резервную копию. Распакуйте каждый архив в корень соответствующего сайта. В каждом корне должен быть свой `index.html`. Проверьте переход от демонстрации HInP к каталогу HTF и обратно.
-
-Локальный просмотр сохраняет относительные ссылки и вложенную папку `public_html/federation/`. В архиве hinp.org этой папки нет. Программа работает локально и ничего не отправляет на хостинг.
+При обновлении проверьте переходы между сайтами и сохранение выбранного раздела при смене языка. Для возврата к предыдущей версии пересоберите этот сервис из проверенного коммита.

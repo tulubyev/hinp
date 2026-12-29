@@ -1,3 +1,5 @@
+name: htf
+
 x-static: &static
   restart: unless-stopped
   read_only: true
@@ -17,27 +19,9 @@ x-static: &static
       max-file: "2"
 
 services:
-  hinp:
-    <<: *static
-    build:
-      context: .
-      args:
-        SITE: hinp.org
-    labels:
-      traefik.enable: "true"
-      traefik.docker.network: traefik-public
-      traefik.http.routers.hinp-org.rule: "Host(`hinp.org`)"
-      traefik.http.routers.hinp-org.entrypoints: websecure
-      traefik.http.routers.hinp-org.tls.certresolver: letsencrypt
-      traefik.http.routers.hinp-org.service: hinp-org
-      traefik.http.services.hinp-org.loadbalancer.server.port: "8080"
-
   htf:
     <<: *static
-    build:
-      context: .
-      args:
-        SITE: htf.network
+    build: .
     labels:
       traefik.enable: "true"
       traefik.docker.network: traefik-public

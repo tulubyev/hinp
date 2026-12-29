@@ -185,17 +185,8 @@ footer .container{display:grid;gap:14px}
 *{transition:none!important;animation:none!important}
 .moving{display:none}}
 
-.split>*{min-width:0}
-.matrix{overflow-x:auto;margin:22px 0 16px}
-.matrix table{width:100%;border-collapse:collapse;font-size:.88rem;text-align:left;background:#fff}
-.matrix caption{font-size:1.04rem;font-weight:700;text-align:left;margin-bottom:.75rem}
-.matrix th,.matrix td{padding:.65rem .52rem;border-bottom:1px solid var(--rule)}
-.matrix thead{background:#e2ecf8}
-.matrix th[scope="row"]{min-width:8rem}
-.matrix td{font-weight:700}
-@media(max-width:365px){.intro h1{font-size:11.5vw}
-.route{font-size:3.72vw;white-space:nowrap}
-.intro .eyebrow{font-size:.67rem}}
+@media(max-width:365px){.fed .intro h1{font-size:10.45vw}
+.fed .intro .eyebrow{font-size:.65rem}}
 
 .lang{font-weight:700;font-size:.92rem;padding:8px 7px;border-radius:6px;text-decoration:none;border:1px solid var(--rule)}
 .lang:hover,.lang:focus-visible,.cross:hover,.cross:focus-visible{background:var(--light)}

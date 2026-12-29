@@ -54,50 +54,43 @@ function checklist(file,title,items){
   byId('save').onclick=()=>download(file,title+'\n\n'+items.map((s,i)=>(inputs[i].checked?'[x] ':'[ ] ')+s).join('\n')+'\n');
 }
 
-let task=1;
-const checked=id=>byId(id).checked;
-const price=byId('price'),consent=byId('consent');
-function evaluate(){
-  const revoked=checked('revoked'), expired=checked('expired');
-  const cost=Number(price.value);
-  byId('pricing').hidden=task!==1;byId('conditions').hidden=task===3;byId('reply').hidden=task!==3;
-  byId('sum').textContent=english?'€'+cost.toLocaleString('en-GB'):cost.toLocaleString('ru-RU')+' €';
-  // This is a local decision model, not an authorization service.
-  const reason=task===0?tr('Открытые цены · Гостевое правило', 'Public prices · Guest rules'):task===3?tr('Синяя метка · Ответ на запрос R7', 'Blue · Reply to request R7'):tr('Фиолетовая метка · Агент с поручением G21', 'Violet · Agent with mandate G21');
-  function result(state,title,detail){
-    const labels={allow:tr('Зелёный · Разрешить', 'Green · Allow'),review:tr('Жёлтый · Приостановить', 'Yellow · Pause'),deny:tr('Красный · Отклонить', 'Red · Deny')};
-    display('verdict',state,labels[state],title,detail,reason);
-  }
-  if(task===0)return result('allow',tr('Цена доступна', 'Price available'),tr('Сервис публикует цены для всех. Даже после отзыва поручения агент может посмотреть их как гость.', 'Anyone can see public prices. Even after revocation the agent can view them as a guest.'));
-  if(task===3){
-    if(checked('other'))return result('deny',tr('Другой отправитель', 'Unexpected sender'),tr('Ответ может прислать только тот сервис, которому адресован запрос R7.', 'Only the service that received request R7 may reply to it.'));
-    if(checked('twice'))return result('deny',tr('Лимит исчерпан', 'Reply limit reached'),tr('Один ответ на запрос R7 уже получен. Для следующего сообщения нужно отдельное основание.', 'The client already received one reply to R7. Another message requires separate permission.'));
-    if(checked('stale'))return result('deny',tr('Срок истёк', 'Reply window closed'),tr('Клиент ожидал ответ 30 секунд. Сейчас для получения цены нужно повторить запрос.', 'The client waited 30 seconds. Request the price again to open a new reply window.'));
-    return result('allow',tr('Ответ принят', 'Reply accepted'),tr('Клиент получил первый ответ от ожидаемого сервиса вовремя. Размер ответа укладывается в лимит 256 КиБ.', 'The expected service sent its first reply on time, within the 256 KiB limit.'));
-  }
-  if(revoked)return result('deny',tr('Поручение отозвано', 'Mandate revoked'),tr('Шлюз уже получил отзыв. Даже позднее согласие на заявку не вернёт агенту права по G21.', 'The gateway received the revocation. Later consent cannot restore authority under G21.'));
-  if(expired)return result('deny',tr('Время вышло', 'Mandate expired'),tr('Поручение действовало 30 минут. Чтобы продолжить, потребуется новое поручение.', 'This mandate lasted 30 minutes. The agent needs a new one to continue.'));
-  if(task===2)return result('deny',tr('Платить может только клиент', 'Only the customer can pay'),tr('У агента есть право на поиск и подачу заявки. Согласие на бронь не даёт ему права списать деньги.', 'The agent may search and request a booking. Booking consent gives it no right to charge the customer.'));
-  if(cost>2000)return result('deny',tr('Сумма превышает лимит', 'Above the spending limit'),tr('В поручении указан предел 2 000 евро. Для этой цены нужно изменить поручение.', 'The mandate sets a €2,000 ceiling. This price requires a change to the mandate.'));
-  if(!consent.checked)return result('review',tr('Ждём согласия', 'Waiting for consent'),tr('Цена в пределах лимита. Для подачи заявки клиенту осталось подтвердить выбранную яхту и точную сумму.', 'The price is within the limit. The customer must still confirm the yacht and the exact amount before the agent submits the request.'));
-  result('allow',tr('Заявку можно подать', 'Ready to submit'),tr('Клиент подтвердил условия. Сервис может принять одну заявку на ', 'The customer approved the terms. The service may accept one request for ')+byId('sum').textContent+tr('. Право оплаты остаётся у клиента.', '. Only the customer can pay.'));
+let centre=0,claim=0;
+const issuers=[
+ [tr('Яхтенный клуб', 'Yacht club'),tr('Членство подтверждено', 'Membership confirmed'),tr('Клуб подтверждает, что клиент состоит в нём. Сервис отдельно проверяет поручение и согласие клиента.', 'The club confirms membership. The service checks the mandate and the customer’s consent separately.'),tr('30 дней', '30 days'),tr('запись клуба об отзыве', 'the club’s revocation record')],
+ [tr('Центр проверки', 'Verification centre'),tr('Участие подтверждено', 'Participation confirmed'),tr('Метод проверки дал положительный результат во время сеанса. Для нового действия может потребоваться новая проверка.', 'The check succeeded during this session. A new action may need a fresh check.'),tr('10 минут', '10 minutes'),tr('статус сеанса у центра', 'session status at the centre')],
+ [tr('Сервис брони', 'Booking service'),tr('Условия подтверждены', 'Terms confirmed'),tr('Сервис подтверждает цену и срок своего предложения. Клиенту ещё предстоит согласовать конкретную заявку.', 'The service confirms the price and validity of its offer. The customer still has to approve this booking request.'),tr('15 минут', '15 minutes'),tr('статус предложения у сервиса', 'offer status at the service')]
+];
+function verify(){
+ const [name,yes,explain,term,revocation]=issuers[centre];
+ const blocked=byId('suspend').checked,ok=centre===claim&&!blocked;
+ const why=blocked?tr('Принимающий домен временно приостановил признание этого центра. Для проверки требуется другое допустимое основание.', 'The receiving domain has suspended recognition of this centre. The service needs another acceptable source of evidence.'):
+   claim===3?tr('Ни один из этих центров не может разрешить оплату за клиента. Для оплаты нужно его личное согласие.', 'None of these centres can authorise a payment on the customer’s behalf. Only the customer may consent.'):
+   tr('Для этого факта в примере признан другой источник — «', 'The recognised source for this claim is the ')+issuers[claim][0]+tr('». Полномочия каждого источника ограничены.', '. Each issuer has limited authority.');
+ display('recognition',ok?'allow':'deny',ok?tr('В пределах признания', 'Within scope'):blocked?tr('Признание приостановлено', 'Recognition suspended'):tr('Вне полномочий', 'Outside scope'),ok?yes:tr('Подтверждение не принято', 'Evidence declined'),ok?explain:why,name+tr(' · Срок подтверждения — ', ' · Valid for ')+term+tr('. Проверка отзыва — ', '. Check revocation via ')+revocation+'.');
 }
-const selectTask=bindGroup('tasks',n=>{task=n;evaluate()});
-function reset(n=1){
-  document.querySelectorAll('.controls input[type="checkbox"]').forEach(c=>c.checked=false);
-  price.value=1800;selectTask(n);
-}
-byId('reset').addEventListener('click',()=>reset());
-document.querySelectorAll('[data-example]').forEach(a=>a.addEventListener('click',()=>reset(+a.dataset.example)));
-document.querySelector('.controls').addEventListener('input',e=>{
-  if(e.target===price)consent.checked=false;
-  evaluate();
+bindGroup('issuer',n=>{centre=n;verify()});
+bindGroup('claim',n=>{claim=n;verify()});
+byId('suspend').addEventListener('change',verify);verify();
+const appeals=[
+ [tr('Владельцу сервиса', 'To the service owner'),tr('Прошу назвать применённое правило доступа и объяснить причину отказа. Если требуется дополнительное подтверждение, укажите, как его предоставить.', 'Please identify the access rule applied and explain the refusal. If you need further evidence, please tell me how to provide it.')],
+ [tr('Центру, выдавшему удостоверение', 'To the credential issuer'),tr('Прошу проверить факт, указанный в удостоверении, и его текущий статус. В случае ошибки прошу исправить сведения и сообщить порядок повторной проверки.', 'Please check the claim in my credential and its current status. If it is inaccurate, please correct it and explain how to request a new check.')],
+ [tr('Секретариату Федерации', 'To the Federation Secretariat'),tr('Прошу проверить, соблюдена ли процедура признания центра. Прошу указать, какие подтверждения и на какой срок входят в область признания.', 'Please check whether the recognition procedure was followed. Which claims does this recognition cover, and for how long?')],
+ [tr('Независимой коллегии через секретариат', 'To the independent panel via the Secretariat'),tr('Прошу пересмотреть ответ по обращению либо отсутствие ответа. Первоначальное обращение от [дата]. Основания для пересмотра — [описание].', 'Please review the response to my complaint or the absence of a response. I first contacted you on [date]. My reasons for requesting review are [details].')]
+];
+const chooseIssue=bindGroup('issue',n=>{
+ const [to,request]=appeals[n];
+ byId('recipient').textContent=to;
+ const txt=tr('Дата и номер решения — [указать]\n\n', 'Decision date and reference [enter here]\n\n')+request+tr('\n\nСпособ связи для ответа — [указать].', '\n\nHow to contact me [enter here].');
+ byId('letter').textContent=txt;
+ byId('letterSave').onclick=()=>download('HTF-review.txt',to+'\n\n'+txt);
 });
-reset();
-checklist('HInP-pilot.txt',tr('HInP · План испытаний двух доменов', 'HInP · Two-domain pilot checklist'),[
-  tr('Два домена независимо сверили ключи и согласовали виды подтверждений.', 'Both domains independently checked the keys and agreed on the types of evidence.'),
-  tr('Цена доступна гостю. Для заявки нужно согласие. Агенту запрещено платить.', 'Guests can see prices. Requests require consent. The agent cannot pay.'),
-  tr('После получения отзыва позднее согласие не возобновляет полномочия.', 'Once revocation arrives, later consent cannot restore the mandate.'),
-  tr('Повторный ответ и повторная заявка не приводят ко второму действию.', 'Duplicate replies and requests cause no second action.'),
-  tr('Решения по локальным удостоверениям совпадают при отключении внешних служб.', 'Decisions on local credentials stay the same when external services are offline.')
-]);
+chooseIssue(0);
+byId('contest').addEventListener('click',()=>chooseIssue(byId('suspend').checked?2:centre===claim?1:0));
+const tasks=[
+ [tr('Домен', 'Domain'),tr('Определить операции и допустимые виды удостоверений.', 'Define operations and acceptable credential types.'),tr('Настроить независимую проверку ключей и статусов.', 'Set up independent checks of keys and status.'),tr('Испытать отказ, отзыв и работу без внешней аналитики.', 'Test refusal, revocation and operation without external analytics.')],
+ [tr('Центр', 'Centre'),tr('Описать метод подтверждения и его пределы.', 'Describe the verification method and its limits.'),tr('Указать срок действия, адреса статусов и канал обжалования.', 'List validity periods, status endpoints and an appeals channel.'),tr('Подготовить контрольную выборку для независимого аудитора.', 'Prepare cases for independent sampling by an auditor.')],
+ [tr('Аудитор', 'Auditor'),tr('Раскрыть связи и согласовать порядок отвода.', 'Disclose relationships and agree on a recusal procedure.'),tr('Описать независимый отбор случаев и условия доступа к сведениям.', 'Define independent case selection and information access.'),tr('Согласовать обезличенную сводку и перепроверку исправлений.', 'Agree on an anonymised summary and retesting of corrections.')],
+ [tr('Представитель пользователей', 'User representative'),tr('Указать группу, интересы которой вы представляете.', 'Identify the group you represent.'),tr('Проверить понятность отказов и доступность альтернативного способа проверки.', 'Check that refusals are understandable and alternative checks accessible.'),tr('Предложить критерии пересмотра спорных решений.', 'Propose criteria for reviewing disputed decisions.')]
+];
+const chooseRole=bindGroup('role',n=>checklist('HTF-pilot.txt','HTF · '+tasks[n][0],tasks[n].slice(1)));
+chooseRole(0);

@@ -3,375 +3,259 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HInP · Human Internet Protocol</title>
-    <meta name="description" content="Как дать агенту право искать и бронировать, сохранив контроль над оплатой. Модель цветового протокола допуска и документы HInP.">
+    <title>Федерация центров доверия</title>
+    <meta name="description" content="Проект взаимного признания центров. Учебный каталог, правила аудита, манифест и устав.">
     <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="../HTF.png">
     <link rel="stylesheet" href="../style.css">
     <script defer src="../app.js"></script>
+  <link rel="canonical" href="https://htf.network/ru/">
+    <link rel="alternate" hreflang="en" href="https://htf.network/">
+    <link rel="alternate" hreflang="ru" href="https://htf.network/ru/">
+    <link rel="alternate" hreflang="x-default" href="https://htf.network/">
   </head>
-  <body class="human" id="start">
+  <body class="fed" id="start">
     <a class="skip" href="#main">К содержанию</a>
     <header>
       <div class="container bar">
-        <a class="logo" href="#start" aria-label="HInP · Human Internet Protocol, начало"><span class="lanes" aria-hidden="true"><b></b><b></b><b></b></span>HInP</a>
+        <a class="logo" href="#start" aria-label="Федерация центров доверия, начало"><img src="../HTF.png" alt="">Федерация<br>центров доверия</a>
         <button aria-expanded="false" aria-controls="nav" class="menu">Меню</button>
         <nav id="nav" aria-label="Разделы">
-          <a href="#demo">Демонстрация</a>
-          <a href="#protocol">Протокол</a>
-          <a href="#origin">Истоки</a>
-          <a href="#docs">Документы</a>
-          <a href="#pilot">Пилот</a>
+          <a href="#centres">Центры</a>
+          <a href="#manifest">Манифест</a>
+          <a href="#rules">Устав</a>
+          <a href="#appeal">Обращения</a>
+          <a href="#join">Участие</a>
         </nav>
         <div class="project-links">
-          <a class="cross" href="../federation/ru/index.html">Федерация HTF</a>
+          <a class="cross" href="https://hinp.org/ru/">Протокол HInP</a>
           <a class="cross" href="https://homosapience.org/">Homo Sapience</a>
         </div>
-        <a class="lang" href="../index.html" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
+        <a class="lang" href="../" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
       </div>
     </header>
     <main id="main">
       <section class="hero">
         <div class="container stage">
           <div class="intro">
-            <div class="eyebrow">Human Internet Protocol &nbsp; / &nbsp; Проект 0.1</div>
-            <h1>Что доверить<br><em>ИИ-агенту?</em></h1>
-            <p class="lede">HInP помогает сервису проверить, что человек поручил программе. Например, агенту можно разрешить поиск яхты, запросить согласие на бронь и запретить оплату.</p>
+            <div class="eyebrow">Human Trust Federation &nbsp; / &nbsp; Инициатива</div>
+            <h1>Доверие можно<br><em>проверить.</em></h1>
+            <p class="lede">Федерация центров доверия предлагает независимым организациям общие правила проверки. Кто подтвердил факт, на какой срок и как оспорить ошибку?</p>
             <div class="actions">
-              <a class="btn" href="#demo">Попробовать пример</a>
-              <a class="under" href="../HInP-White-Paper-RU-0.1.pdf">White Paper · PDF</a>
+              <a class="btn" href="#centres">Проверить полномочия</a>
+              <a class="under" href="#manifest">Читать манифест</a>
             </div>
           </div>
-          <div class="visual">
-            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 640 478" fill="none"><defs><linearGradient id="wash"><stop stop-color="#517bff" stop-opacity="0"/><stop offset="1" stop-color="#1552e2"/></linearGradient></defs>
-              <path d="M0 98.3 C 64 -71.7,151 276.3, 245 229.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 104.2 C 64 -65.8,151 282.2, 245 229.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 110.1 C 64 -59.9,151 288.1, 245 230.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 116.0 C 64 -54.0,151 294.0, 245 230.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 121.9 C 64 -48.1,151 299.9, 245 231.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 127.8 C 64 -42.2,151 305.8, 245 231.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 133.7 C 64 -36.3,151 311.7, 245 231.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 139.6 C 64 -30.4,151 317.6, 245 232.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 145.5 C 64 -24.5,151 323.5, 245 232.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 151.4 C 64 -18.6,151 329.4, 245 233.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 157.3 C 64 -12.7,151 335.3, 245 233.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 163.2 C 64 -6.8,151 341.2, 245 234.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 169.1 C 64 -0.9,151 347.1, 245 234.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 175.0 C 64 5.0,151 353.0, 245 234.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 180.9 C 64 10.9,151 358.9, 245 235.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 186.8 C 64 16.8,151 364.8, 245 235.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 192.7 C 64 22.7,151 370.7, 245 236.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 198.6 C 64 28.6,151 376.6, 245 236.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 204.5 C 64 34.5,151 382.5, 245 236.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 210.4 C 64 40.4,151 388.4, 245 237.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 216.3 C 64 46.3,151 394.3, 245 237.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 222.2 C 64 52.2,151 400.2, 245 238.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 228.1 C 64 58.1,151 406.1, 245 238.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 234.0 C 64 64.0,151 412.0, 245 239.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 239.9 C 64 69.9,151 417.9, 245 239.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 245.8 C 64 75.8,151 423.8, 245 239.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 251.7 C 64 81.7,151 429.7, 245 240.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 257.6 C 64 87.6,151 435.6, 245 240.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 263.5 C 64 93.5,151 441.5, 245 241.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 269.4 C 64 99.4,151 447.4, 245 241.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 275.3 C 64 105.3,151 453.3, 245 241.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 281.2 C 64 111.2,151 459.2, 245 242.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 287.1 C 64 117.1,151 465.1, 245 242.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 293.0 C 64 123.0,151 471.0, 245 243.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 298.9 C 64 128.9,151 476.9, 245 243.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 304.8 C 64 134.8,151 482.8, 245 244.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 310.7 C 64 140.7,151 488.7, 245 244.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 316.6 C 64 146.6,151 494.6, 245 244.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 322.5 C 64 152.5,151 500.5, 245 245.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 328.4 C 64 158.4,151 506.4, 245 245.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 334.3 C 64 164.3,151 512.3, 245 246.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 340.2 C 64 170.2,151 518.2, 245 246.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 346.1 C 64 176.1,151 524.1, 245 247.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 352.0 C 64 182.0,151 530.0, 245 247.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 357.9 C 64 187.9,151 535.9, 245 247.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 363.8 C 64 193.8,151 541.8, 245 248.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 369.7 C 64 199.7,151 547.7, 245 248.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <circle cx="238" cy="239" r="57" stroke="#3b66b4" stroke-opacity=".23" stroke-dasharray="3 5"/>
-              <circle cx="238" cy="239" r="86" stroke="#3b66b4" stroke-opacity=".23" stroke-dasharray="3 5"/>
-              <circle cx="238" cy="239" r="109" stroke="#3b66b4" stroke-opacity=".23" stroke-dasharray="3 5"/>
-              <path d="M240 232.4 C325 186.2,302 155,419 79.88" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 232.95 C325 190.6,302 149,419 80.14" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 233.5 C325 195.0,302 143,419 80.4" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.05 C325 199.4,302 137,419 80.66" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.6 C325 203.8,302 131,419 80.92" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.15 C325 208.2,302 125,419 81.18" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.7 C325 212.6,302 119,419 81.44" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.25 C325 217.0,302 113,419 81.7" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.8 C325 221.4,302 107,419 81.96" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.35 C325 225.8,302 101,419 82.22" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.9 C325 230.2,302 95,419 82.48" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 238.45 C325 234.6,302 89,419 82.74" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.0 C325 239.0,302 83,419 83.0" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.55 C325 243.4,302 77,419 83.26" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.1 C325 247.8,302 71,419 83.52" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.65 C325 252.2,302 65,419 83.78" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.2 C325 256.6,302 59,419 84.04" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.75 C325 261.0,302 53,419 84.3" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.3 C325 265.4,302 47,419 84.56" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.85 C325 269.8,302 41,419 84.82" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.4 C325 274.2,302 35,419 85.08" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.95 C325 278.6,302 29,419 85.34" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 244.5 C325 283.0,302 23,419 85.6" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.05 C325 287.4,302 17,419 85.86" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.6 C325 291.8,302 11,419 86.12" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <circle cx="418" cy="83" r="15" fill="white" stroke="#008769" stroke-width="2"/>
-              <circle cx="418" cy="83" r="8" fill="#008769"/>
-              <circle class="moving" r="5.6" fill="#008769" stroke="#fff" stroke-width="2"><animateMotion path="M240 239 C325 239,302 83,418 83" dur="3.8s" begin="-0.0s" repeatCount="indefinite"/></circle>
-              <path d="M240 232.4 C325 186.2,302 311,419 235.88" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 232.95 C325 190.6,302 305,419 236.14" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 233.5 C325 195.0,302 299,419 236.4" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.05 C325 199.4,302 293,419 236.66" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.6 C325 203.8,302 287,419 236.92" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.15 C325 208.2,302 281,419 237.18" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.7 C325 212.6,302 275,419 237.44" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.25 C325 217.0,302 269,419 237.7" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.8 C325 221.4,302 263,419 237.96" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.35 C325 225.8,302 257,419 238.22" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.9 C325 230.2,302 251,419 238.48" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 238.45 C325 234.6,302 245,419 238.74" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.0 C325 239.0,302 239,419 239.0" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.55 C325 243.4,302 233,419 239.26" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.1 C325 247.8,302 227,419 239.52" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.65 C325 252.2,302 221,419 239.78" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.2 C325 256.6,302 215,419 240.04" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.75 C325 261.0,302 209,419 240.3" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.3 C325 265.4,302 203,419 240.56" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.85 C325 269.8,302 197,419 240.82" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.4 C325 274.2,302 191,419 241.08" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.95 C325 278.6,302 185,419 241.34" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 244.5 C325 283.0,302 179,419 241.6" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.05 C325 287.4,302 173,419 241.86" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.6 C325 291.8,302 167,419 242.12" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <circle cx="418" cy="239" r="15" fill="white" stroke="#da8806" stroke-width="2"/>
-              <circle cx="418" cy="239" r="8" fill="#da8806"/>
-              <circle class="moving" r="5.6" fill="#da8806" stroke="#fff" stroke-width="2"><animateMotion path="M240 239 C325 239,302 239,418 239" dur="3.8s" begin="-1.3s" repeatCount="indefinite"/></circle>
-              <path d="M240 232.4 C325 186.2,302 467,419 391.88" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 232.95 C325 190.6,302 461,419 392.14" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 233.5 C325 195.0,302 455,419 392.4" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.05 C325 199.4,302 449,419 392.66" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.6 C325 203.8,302 443,419 392.92" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.15 C325 208.2,302 437,419 393.18" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.7 C325 212.6,302 431,419 393.44" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.25 C325 217.0,302 425,419 393.7" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.8 C325 221.4,302 419,419 393.96" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.35 C325 225.8,302 413,419 394.22" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.9 C325 230.2,302 407,419 394.48" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 238.45 C325 234.6,302 401,419 394.74" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.0 C325 239.0,302 395,419 395.0" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.55 C325 243.4,302 389,419 395.26" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.1 C325 247.8,302 383,419 395.52" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.65 C325 252.2,302 377,419 395.78" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.2 C325 256.6,302 371,419 396.04" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.75 C325 261.0,302 365,419 396.3" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.3 C325 265.4,302 359,419 396.56" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.85 C325 269.8,302 353,419 396.82" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.4 C325 274.2,302 347,419 397.08" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.95 C325 278.6,302 341,419 397.34" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 244.5 C325 283.0,302 335,419 397.6" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.05 C325 287.4,302 329,419 397.86" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.6 C325 291.8,302 323,419 398.12" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <circle cx="418" cy="395" r="15" fill="white" stroke="#d13150" stroke-width="2"/>
-              <circle cx="418" cy="395" r="8" fill="#d13150"/>
-              <circle class="moving" r="5.6" fill="#d13150" stroke="#fff" stroke-width="2"><animateMotion path="M240 239 C325 239,302 395,418 395" dur="3.8s" begin="-2.6s" repeatCount="indefinite"/></circle>
-              <circle cx="238" cy="239" r="46" fill="#104cdb" stroke="white" stroke-width="7"/><text x="238" y="247" fill="white" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="24">HInP</text>
-            </svg>
-            <a href="#demo" class="route" data-example="0" style="--y:17.4%;--c:var(--green)">Узнать цену<small>Разрешено</small></a>
-            <a href="#demo" class="route" data-example="1" style="--y:50%;--c:var(--gold)">Подать заявку<small>Нужно согласие</small></a>
-            <a href="#demo" class="route" data-example="2" style="--y:82.6%;--c:var(--red)">Оплатить<small>Запрещено</small></a>
+          <div class="crest"><img src="../HTF.png" alt="Знак Федерации. Три независимые части вокруг открытого центра">
           </div>
         </div>
       </section>
-      <section class="block" id="demo">
+      <section class="block" id="centres">
         <div class="container">
           <div class="wide-head">
             <div>
-              <div class="eyebrow">Интерактивный пример</div>
-              <h2>Одно поручение, четыре ситуации</h2>
+              <div class="eyebrow">Учебный каталог</div>
+              <h2>Что вправе подтвердить центр?</h2>
             </div>
-            <p>Агент может искать яхту и подать одну заявку в пределах 2 000 евро. Для брони нужно отдельное согласие. Оплата исключена.</p>
+            <p>Выберите участника и утверждение. В примере сервис бронирования сам определяет, чьим подтверждениям доверять.</p>
           </div>
           <div class="play">
             <div class="controls">
-              <h3>Что делает агент?</h3>
-              <div class="choice" id="tasks">
-                <button aria-pressed="false">Узнаёт цену</button>
-                <button aria-pressed="true">Подаёт заявку</button>
-                <button aria-pressed="false">Платит</button>
-                <button aria-pressed="false">Ждёт ответ</button>
+              <h3>Источник подтверждения</h3>
+              <div class="choice" id="issuer">
+                <button aria-pressed="true">Яхтенный клуб</button>
+                <button aria-pressed="false">Центр проверки</button>
+                <button aria-pressed="false">Сервис брони</button>
               </div>
-              <div id="conditions">
-                <div id="pricing">
-                  <div class="line">
-                    <label for="price">Цена аренды</label><strong id="sum">1 800 €</strong>
-                  </div><input id="price" type="range" min="1000" max="3000" step="100" value="1800">
-                  <label><input type="checkbox" id="consent"><span>Я подтверждаю заявку на эту сумму</span></label>
-                </div>
-                <label><input type="checkbox" id="revoked"><span>Я отзываю поручение G21</span></label>
-                <label><input type="checkbox" id="expired"><span>Срок поручения истёк</span></label>
+              <h3>Утверждение</h3>
+              <div class="choice" id="claim">
+                <button aria-pressed="true">Членство</button>
+                <button aria-pressed="false">Участие человека</button>
+                <button aria-pressed="false">Цена брони</button>
+                <button aria-pressed="false">Разрешение на оплату</button>
               </div>
-              <div id="reply" hidden>
-                <label><input type="checkbox" id="other"><span>Ответ от другого сервиса</span></label>
-                <label><input type="checkbox" id="stale"><span>Прошло больше 30 секунд</span></label>
-                <label><input type="checkbox" id="twice"><span>Один ответ уже получен</span></label>
-              </div>
-              <button id="reset" class="under">Вернуть исходные условия</button>
+              <label><input type="checkbox" id="suspend"><span>Признание этого центра приостановлено</span></label>
             </div>
-            <div class="output" aria-live="polite" id="verdict"><span class="code"></span>
+            <div class="output" aria-live="polite" id="recognition"><span class="code"></span>
               <h3></h3>
               <p></p>
               <p class="detail"></p>
+              <a href="#appeal" id="contest">Как оспорить решение</a>
             </div>
           </div>
-          <p class="note">Учебная модель. Каждый выбор показывает отдельный вариант решения. Данные остаются в браузере. Бронь и платежи не создаются.</p>
+          <p class="note">Здесь только вымышленные участники и сроки. Публичный реестр ещё не работает. Пример поручения можно проверить в <a href="https://hinp.org/ru/#demo">демонстрации HInP</a>.</p>
         </div>
       </section>
-      <section class="block light" id="protocol">
+      <section class="block dark" id="manifest">
         <div class="container">
           <div class="split">
             <div class="sticker">
-              <div class="eyebrow">Цветовой протокол</div>
-              <h2>Кто присваивает цвет?</h2>
-              <p class="lede">HInP описывает, как принимать запросы людей, агентов и автоматических служб. Получатель проверяет полномочия и сам присваивает цвет каждому действию.</p>
-            </div>
-            <div>
-              <details open>
-                <summary>Три решения получателя</summary>
-                <div class="list-row"><strong style="--fill:#008255">Зелёная</strong>
-                  <div>Сервис может выполнить разрешённое действие.</div>
-                </div>
-                <div class="list-row"><strong style="--fill:#edaa18">Жёлтая</strong>
-                  <div>Нужно уточнение или согласие. Действие пока приостановлено.</div>
-                </div>
-                <div class="list-row"><strong style="--fill:#cc3144">Красная</strong>
-                  <div>Получатель отклоняет запрос и сообщает причину.</div>
-                </div>
-                <p>Коды решений в демонстрации — <code>allow</code>, <code>review</code> и <code>deny</code>. Получатель вычисляет их заново для каждой операции.</p>
-              </details>
-              <details>
-                <summary>Роли, ответы и недействительные доказательства</summary>
-                <div class="list-row"><strong style="--fill:#2159da">Синяя</strong>
-                  <div>Ответ на ожидаемый запрос. Сверяются отправитель, срок и объём.</div>
-                </div>
-                <div class="list-row"><strong style="--fill:#7d4bb9">Фиолетовая</strong>
-                  <div>Программный агент предъявляет поручение человека.</div>
-                </div>
-                <div class="list-row"><strong style="--fill:#ec7422">Оранжевая</strong>
-                  <div>Автоматическая служба действует в рамках своей роли.</div>
-                </div>
-                <div class="list-row"><strong style="--fill:#fff">Белая</strong>
-                  <div>Неизвестный источник может читать открытые данные по гостевым правилам.</div>
-                </div>
-                <div class="list-row"><strong style="--fill:#101f2d">Чёрная</strong>
-                  <div>Сервис обнаружил недействительное доказательство. Это причина отказа.</div>
-                </div>
-              </details>
-              <details>
-                <summary>Правила входа и выхода. Матрица доступа</summary>
-                <p>В этом примере устройство клиента блокирует отправку паспорта. Сервис разрешает просмотр цен всем посетителям, а для брони просит согласие. Запрет на любой стороне останавливает действие.</p>
-                <p>Фиолетовая метка сообщает о роли агента. Решение по его заявке может быть зелёным, жёлтым или красным.</p>
-                <div class="matrix" role="region" aria-label="Таблица правил по ролям с горизонтальной прокруткой" tabindex="0">
-                  <table>
-                    <caption>Матрица сервиса бронирования</caption>
-                    <thead>
-                      <tr><th scope="col">Операция</th><th scope="col">Гость</th><th scope="col">Клиент</th><th scope="col">Агент</th><th scope="col">Служба</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><th scope="row">Посмотреть цены</th><td style="color:var(--green)">Допуск</td><td style="color:var(--green)">Допуск</td><td style="color:var(--green)">Допуск</td><td style="color:var(--green)">Допуск</td></tr>
-                      <tr><th scope="row">Оставить заявку</th><td style="color:var(--red)">Отказ</td><td style="color:var(--green)">Допуск</td><td style="color:var(--gold)">Проверка</td><td style="color:var(--red)">Отказ</td></tr>
-                      <tr><th scope="row">Передать контакт</th><td style="color:var(--red)">Отказ</td><td style="color:var(--gold)">Проверка</td><td style="color:var(--red)">Отказ</td><td style="color:var(--red)">Отказ</td></tr>
-                      <tr><th scope="row">Подтвердить оплату</th><td style="color:var(--red)">Отказ</td><td style="color:var(--gold)">Проверка</td><td style="color:var(--red)">Отказ</td><td style="color:var(--red)">Отказ</td></tr>
-                      <tr><th scope="row">Обновить расписание</th><td style="color:var(--red)">Отказ</td><td style="color:var(--red)">Отказ</td><td style="color:var(--red)">Отказ</td><td style="color:var(--green)">Допуск</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p class="note">Здесь у агента есть поручение на поиск и одну заявку. Служба обновляет только своё расписание. «Проверка» означает ожидание отдельного подтверждения. Источник — <a href="../HInP-White-Paper-RU-0.1.pdf#page=7">White Paper, с. 7</a>.</p>
-              </details>
-              <details>
-                <summary>Где проходит граница HInP</summary>
-                <p>Первая версия предполагает проверку сообщений поверх HTTPS. Маршрутизацией по-прежнему занимается IP. Проект не гарантирует доставку, уникальность человека или отсутствие автоматических клиентов.</p>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="block" id="origin">
-        <div class="container">
-          <div class="eyebrow">От Homo Sapience к Федерации</div>
-          <h2>Как связаны проекты</h2>
-          <div class="chain">
-            <article>
-              <h3>Подтвердить участие</h3>
-              <p>Инициатива Homo Sapience началась с вопроса о присутствии человека в интернете. APTOGON предлагает проверку с помощью жеста.</p>
-              <a href="https://homosapience.org/en/manifest">Манифест Homo Sapience</a>
-            </article>
-            <article>
-              <h3>Передать полномочия</h3>
-              <p>Agent Passport позволяет человеку поручить задачу программе. HInP описывает, как сервис проверяет её границы и право ответить.</p>
-              <a href="https://homosapience.org/en/agent-passport">Как устроен Agent Passport</a>
-            </article>
-            <article>
-              <h3>Проверить центр</h3>
-              <p>Федерация предлагает общие правила независимого аудита. Каждый сервис решает, чьё подтверждение членства он принимает.</p>
-              <a href="../federation/ru/index.html#centres">Учебный каталог Федерации</a>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="block dark" id="docs">
-        <div class="container">
-          <div class="split">
-            <div class="sticker">
-              <div class="eyebrow">Документация для разработчиков</div>
-              <h2>White Paper</h2>
-              <p class="lede">Архитектура HInP, матрицы допуска и программа испытаний. Проект 0.1 от 29 декабря 2026 года. 22 страницы.</p>
+              <div class="eyebrow">Проект для обсуждения</div>
+              <h2>Манифест</h2>
+              <p class="lede">Мы хотим знать, кому доверяем, в каком вопросе и как изменить своё решение. Это право должно сохраняться и тогда, когда от нашего имени действуют программы.</p>
               <div class="actions">
-                <a class="btn" href="../HInP-White-Paper-RU-0.1.pdf">Открыть PDF</a>
+                <a class="btn" href="../HTF-Manifest-RU.pdf">Манифест · PDF</a>
+                <a class="under" href="../HTF-Manifest-RU.docx">DOCX</a>
               </div>
             </div>
             <div>
-              <details open>
-                <summary>Пример заявки до подписания</summary>
-                <pre>{
-  "v": 1,
-  "kind": "request",
-  "id": "B9",
-  "aud": "https://charter.example",
-  "object": "yacht-17",
-  "action": "booking.request",
-  "amount_minor": 180000,
-  "currency": "EUR",
-  "grant_id": "G21"
-}</pre>
-                <p>Сумма указана в евроцентах. Это фрагмент примера со страницы 10. Удостоверение, подпись и согласие клиента проверяются отдельно.</p>
+              <div class="pledge">
+                <h3>Человек определяет границы поручения</h3>
+                <p>Я могу доверить агенту поиск билета и оставить за собой покупку. Моё согласие относится к конкретному действию. Я вправе отозвать его до исполнения.</p>
+              </div>
+              <div class="pledge">
+                <h3>Центр отвечает за свои слова</h3>
+                <p>Центр сообщает, что он проверил, каким способом и до какого срока действует подтверждение. Тот, кто проверяет других, сам проходит независимую проверку.</p>
+              </div>
+              <div class="pledge">
+                <h3>Получатель решает сам</h3>
+                <p>Сервис вправе принять подтверждение членства в клубе и отдельно запросить согласие на бронь. Участие центра в Федерации не открывает ему доступ ко всем ресурсам.</p>
+              </div>
+              <div class="pledge">
+                <h3>Частная жизнь остаётся частной</h3>
+                <p>Для проверки права на действие часто достаточно одного факта. Мы исключаем общий реестр людей и сбор истории их обращений в одном месте.</p>
+              </div>
+              <div class="pledge">
+                <h3>Решение можно оспорить</h3>
+                <p>Человек должен получить понятную причину отказа, доступный способ повторной проверки и возможность обратиться к тому, кто не принимал первое решение.</p>
+              </div>
+              <div class="pledge">
+                <h3>Выход остаётся свободным</h3>
+                <p>Каждый домен может сменить поставщика или выйти из Федерации. Он сохраняет собственные ключи, правила и прямые соглашения с другими доменами.</p>
+              </div>
+              <p class="lede">Мы объединяемся, чтобы эти обещания можно было проверить на практике. Начнём с малого. Два независимых сервиса, одно поручение и право человека вовремя его остановить.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="rules">
+        <div class="container">
+          <div class="split">
+            <div class="sticker">
+              <div class="eyebrow">Управление и аудит</div>
+              <h2>Проект устава</h2>
+              <p class="lede">Членство в Федерации, признание центра и доступ к ресурсу — три отдельных решения. Предлагаемые правила пилота изложены в 16 статьях.</p>
+              <div class="actions">
+                <a class="btn" href="../HTF-Charter-RU.pdf">Устав · PDF</a>
+                <a class="under" href="../HTF-Charter-RU.docx">Править в Word</a>
+              </div>
+            </div>
+            <div>
+              <p style="margin-bottom:24px">Устав ещё не принят. Предстоит определить юрисдикцию, правовую форму и состав учредителей.</p>
+              <details>
+                <summary>Основы Федерации</summary>
+                <h3>Статья 1. Название и статус</h3>
+                <p><b>1.1</b> &nbsp;Федерация центров доверия, рабочее международное название Human Trust Federation (HTF), объединяет независимых участников для совместной проверки качества удостоверений. В пилоте она действует по добровольному соглашению.</p>
+                <p><b>1.2</b> &nbsp;Проект вступает в силу для подписавших сторон после одобрения на учредительном собрании и подписания соглашения об участии. Он не учреждает юридическое лицо и не предоставляет аккредитацию от имени государства.</p>
+                <p><b>1.3</b> &nbsp;Проект вырос из инициативы Homo Sapience. Метод APTOGON и другие способы подтверждения оцениваются на равных условиях. Использование HInP не требует вступления в Федерацию.</p>
+                <h3>Статья 2. Цель и задачи</h3>
+                <p><b>2.1</b> &nbsp;Цель Федерации — дать независимым доменам возможность проверять происхождение и пределы подтверждений, сохранять собственные правила доступа и разбирать спорные решения.</p>
+                <p><b>2.2</b> &nbsp;Федерация согласует критерии допуска центров, поддерживает подписанный каталог, организует испытания и аудит, публикует решения и обеспечивает рассмотрение жалоб.</p>
+                <h3>Статья 3. Пределы полномочий</h3>
+                <p><b>3.1</b> &nbsp;Домен устанавливает собственные правила. Центр удостоверяет определённый факт. Владелец ресурса определяет допустимые действия. Человек вправе ограничить поручение агенту по адресу, сроку, действию, количеству операций и сумме.</p>
+                <p><b>3.2</b> &nbsp;Признание центра всегда ограничено видом подтверждения и сроком. Доверие между двумя доменами не передаётся третьему автоматически. Федерация не присваивает человеку постоянный цвет или общий рейтинг.</p>
+                <p><b>3.3</b> &nbsp;Федерация может предложить изменение HInP в открытом порядке. Решение о версии протокола принимают разработчики по процедуре проекта HInP. Голосование членов Федерации не меняет правила частного домена.</p>
               </details>
               <details>
-                <summary>Проверки перед исполнением</summary>
-                <p>Сервис сверяет адресата, подлинность и срок полномочий, статус отзыва и квоту. Повтор той же заявки возвращает прежний результат. Изменение стоимости требует нового согласия.</p>
+                <summary>Участники и независимость</summary>
+                <h3>Статья 4. Членство и роли</h3>
+                <p><b>4.1</b> &nbsp;Членами могут быть операторы доменов, центры, независимые аудиторы и организации, представляющие интересы пользователей. Назначенный представитель действует на основании письменного полномочия. Наблюдатели могут обсуждать предложения без права голоса.</p>
+                <p><b>4.2</b> &nbsp;Одна группа под общим контролем имеет один голос независимо от взноса, числа узлов и выданных удостоверений. Участник раскрывает контролирующих лиц, существенные связи и изменения в них в течение 10 календарных дней.</p>
+                <p><b>4.3</b> &nbsp;Членство даёт доступ к обсуждению, отчётам и обжалованию. Признание конкретных удостоверений требует отдельного решения. Член соблюдает правила, сообщает об инцидентах и участвует в проверках.</p>
+                <h3>Статья 5. Приём и допуск</h3>
+                <p><b>5.1</b> &nbsp;Заявитель указывает роль, область работы, метод проверки, порядок отзыва, канал обжалования и ответственного за инциденты. Секреты и данные клиентов в заявление не включаются.</p>
+                <p><b>5.2</b> &nbsp;Секретариат за 10 дней проверяет комплектность. Независимые эксперты оценивают метод и проводят контрольные испытания. Совет в течение 30 дней после получения полного комплекта направляет мотивированное решение.</p>
+                <p><b>5.3</b> &nbsp;Совет вправе установить для центра испытательный период до 90 дней с узкой областью допуска. Расширение возможно только по отдельному решению после повторных испытаний. Отказ можно обжаловать.</p>
+                <h3>Статья 6. Выход и прекращение участия</h3>
+                <p><b>6.1</b> &nbsp;Участник выходит по письменному уведомлению с указанной даты, но не раньше получения уведомления. Совет обновляет каталог, уведомляет домены и фиксирует последствия для действующих подтверждений.</p>
+                <p><b>6.2</b> &nbsp;За существенное или повторное нарушение собрание может исключить участника по статье 8. До голосования ему предоставляют материалы и хотя бы 10 дней на ответ. Обязанности по конфиденциальности и незавершённым обращениям сохраняются.</p>
               </details>
               <details>
-                <summary>Обратный канал</summary>
-                <p>Клиент принимает один ответ R7 от ожидаемого сервиса в течение 30 секунд размером до 256 КиБ. Подписка на другие события требует отдельного разрешения.</p>
+                <summary>Управление и принятие решений</summary>
+                <h3>Статья 7. Органы Федерации</h3>
+                <p><b>7.1</b> &nbsp;Общее собрание избирает Совет из 3–7 человек, утверждает годовую программу, бюджет, взносы и отчёт. Собрание созывают не реже раза в год. Требование трети голосующих групп влечёт созыв в течение 30 дней.</p>
+                <p><b>7.2</b> &nbsp;Совет ведёт текущую работу, принимает участников, определяет область признания центров и организует испытания. Срок полномочий — два года, не более двух сроков подряд. От группы допускается один член Совета.</p>
+                <p><b>7.3</b> &nbsp;Совет назначает секретариат для переписки и протоколов. Собрание отдельно утверждает список независимых экспертов по апелляциям и назначает хранителей ключей. Все назначения отражаются в открытом протоколе.</p>
+                <h3>Статья 8. Кворум и голосование</h3>
+                <p><b>8.1</b> &nbsp;Повестку и материалы публикуют за 14 календарных дней. Допускается дистанционное голосование с проверкой полномочий и сохранением результата. Обычный кворум собрания — свыше половины групп, имеющих право голоса по вопросу.</p>
+                <p><b>8.2</b> &nbsp;Обычное решение требует более половины голосов присутствующих допущенных групп. Изменение устава, исключение и прекращение работы требуют не менее двух третей всех допущенных групп. Воздержание не считается голосом за. При равенстве голосов решение не принято.</p>
+                <p><b>8.3</b> &nbsp;Совет принимает решения большинством от числа незаинтересованных членов при участии не менее двух. Если их меньше двух, вопрос передают собранию. Результаты и мотивы публикуют в течение семи дней.</p>
+                <h3>Статья 9. Конфликт интересов</h3>
+                <p><b>9.1</b> &nbsp;Представитель сообщает о личной или финансовой заинтересованности до обсуждения, не участвует в голосовании и не входит в расчёт кворума по этому вопросу. Заинтересованная сторона вправе изложить позицию. Отвод фиксируется в протоколе.</p>
+              </details>
+              <details>
+                <summary>Каталог и контроль качества</summary>
+                <h3>Статья 10. Каталог и статус</h3>
+                <p><b>10.1</b> &nbsp;В каталоге указывают идентификатор центра, открытые ключи, проверяемые утверждения, ограничения, срок, статус, адреса обновлений и обжалования. Данные людей, тексты сообщений, образцы жестов и поручения в каталог не включаются.</p>
+                <p><b>10.2</b> &nbsp;В пилоте изменения публикуют по решению уполномоченного органа за подписями двух из трёх независимых хранителей. Хранители сверяют решение и версию. Эти подписи удостоверяют публикацию и не заменяют голосование.</p>
+                <p><b>10.3</b> &nbsp;Наблюдатели сверяют подписанные версии на зеркалах. При расхождении версий с одним номером расширение прав прекращается до разбора. При потере двух ключей собрание назначает новый состав, а домены повторно сверяют ключи по независимому каналу.</p>
+                <h3>Статья 11. Аудит и переоценка</h3>
+                <p><b>11.1</b> &nbsp;До допуска независимые эксперты проверяют выдачу, отказ, отзыв и восстановление. Далее аудитор ежемесячно выбирает случаи из заранее зафиксированного перечня. Центр не выбирает проверяемые дела и не проверяет сам себя.</p>
+                <p><b>11.2</b> &nbsp;Для пилота предложено проверять 20% выдач нового центра и 2% выдач стабильного. Совет утверждает методику, допустимые ошибки и сроки повторной оценки до начала испытаний. Выборочный аудит дополняет обязательную проверку каждого защищённого запроса.</p>
+                <p><b>11.3</b> &nbsp;По результатам публикуют сводку без персональных данных, замечания и сроки исправления. Совет решает, сохранить, сузить или приостановить область признания.</p>
+                <h3>Статья 12. Срочные меры</h3>
+                <p><b>12.1</b> &nbsp;При угрозе домен может немедленно ограничить доступ. Центр отзывает затронутые удостоверения и без промедления уведомляет Совет. Два независимых члена Совета могут временно приостановить признание затронутой области с указанием оснований.</p>
+                <p><b>12.2</b> &nbsp;В течение 72 часов Совет рассматривает меру, устанавливает срок и условия её отмены либо снимает ограничение. Просроченная временная мера не продлевается автоматически. Локальные запреты сохраняют силу по правилам домена.</p>
+              </details>
+              <details>
+                <summary>Права, средства и завершение работы</summary>
+                <h3>Статья 13. Обращения и апелляции</h3>
+                <p><b>13.1</b> &nbsp;Человек или организация вправе запросить причину решения, иной способ проверки и пересмотр. Сервис отвечает за отказ в доступе, центр — за ошибку удостоверения, Федерация — за соблюдение процедуры признания и рассмотрение жалоб на участников.</p>
+                <p><b>13.2</b> &nbsp;Первый адресат подтверждает получение за три дня и отвечает по существу за 15 дней. При несогласии или отсутствии ответа заявитель вправе подать апелляцию в течение 30 дней со дня ответа или окончания срока.</p>
+                <p><b>13.3</b> &nbsp;Секретариат назначает трёх независимых экспертов, не участвовавших в исходном решении. Коллегия большинством голосов за 30 дней подтверждает решение либо направляет его на пересмотр с обоснованием. Она не предоставляет доступ к чужому ресурсу.</p>
+                <h3>Статья 14. Данные и ответственность</h3>
+                <p><b>14.1</b> &nbsp;Для разбора используют минимум сведений. Доступ получают только назначенные лица. До начала пилота участники публикуют цели, сроки хранения и порядок удаления данных. Секретные ключи и действующие токены не передаются при обжаловании.</p>
+                <p><b>14.2</b> &nbsp;Каждый участник отвечает за свою часть проверки, сохранность ключей и исправление ошибок. Порядок компенсации, пределы ответственности и применимое право стороны согласуют до обработки реальных запросов.</p>
+                <h3>Статья 15. Финансирование и открытость</h3>
+                <p><b>15.1</b> &nbsp;Источники средств — согласованные взносы, гранты и добровольные пожертвования. До определения правовой формы общие деньги не собираются. Стороны самостоятельно несут расходы пилота. Взнос не даёт приоритета, статуса или дополнительного голоса.</p>
+                <p><b>15.2</b> &nbsp;Годовой отчёт раскрывает источники финансирования, расходы, результаты независимой проверки и конфликты интересов с соблюдением конфиденциальности.</p>
+                <h3>Статья 16. Изменения и прекращение работы</h3>
+                <p><b>16.1</b> &nbsp;Изменения публикуют для обсуждения за 30 дней до голосования. При прекращении работы собрание назначает ответственных за уведомления, итоговый статус каталогов, архив, завершение жалоб и удаление данных. Действие прямых соглашений определяют их стороны.</p>
               </details>
             </div>
           </div>
         </div>
       </section>
-      <section class="block" id="pilot">
+      <section class="block light" id="appeal">
         <div class="container">
           <div class="split">
             <div class="sticker">
-              <div class="eyebrow">Следующий этап</div>
-              <h2>Пилот двух доменов</h2>
-              <p class="lede">Проверьте готовность клиента и сервиса работать по общим правилам. Список можно сохранить локально.</p>
-              <div class="actions">
-                <a class="btn" href="../federation/ru/index.html#join">Условия участия в HTF</a>
-              </div>
+              <div class="eyebrow">Обращения</div>
+              <h2>Кто пересмотрит решение?</h2>
+              <p class="lede">По проекту устава первый адресат подтверждает получение за три дня и отвечает за 15 дней. При несогласии можно обратиться к независимым экспертам.</p>
             </div>
             <div>
+              <h3>Что произошло?</h3>
+              <div class="choice" id="issue">
+                <button aria-pressed="true">Отказ в доступе</button>
+                <button aria-pressed="false">Ошибка в удостоверении</button>
+                <button aria-pressed="false">Нарушена процедура</button>
+                <button aria-pressed="false">Нужна апелляция</button>
+              </div>
+              <p class="eyebrow" id="recipient"></p>
+              <pre id="letter" aria-live="polite"></pre>
+              <button class="btn" id="letterSave">Скачать шаблон · TXT</button>
+              <p class="note">Сайт не принимает и не отправляет обращения. В шаблон не включайте секретные ключи, пароли и токены.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="join">
+        <div class="container">
+          <div class="split">
+            <div class="sticker">
+              <div class="eyebrow">Подготовка пилота</div>
+              <h2>Как участвовать</h2>
+              <p class="lede">Выберите роль и отметьте, что уже готово. Набор участников откроется после согласования правил. Сейчас список можно использовать для внутренней подготовки.</p>
+            </div>
+            <div>
+              <h3>Ваша роль</h3>
+              <div class="choice" id="role">
+                <button aria-pressed="true">Домен</button>
+                <button aria-pressed="false">Центр</button>
+                <button aria-pressed="false">Аудитор</button>
+                <button aria-pressed="false">Представитель пользователей</button>
+              </div>
               <div class="checking" id="checks">
               </div>
               <div class="actions">
@@ -381,13 +265,28 @@
           </div>
         </div>
       </section>
+      <section class="block light" id="history">
+        <div class="container">
+          <div class="split">
+            <div class="sticker">
+              <div class="eyebrow">Преемственность</div>
+              <h2>Откуда выросла Федерация</h2>
+              <p class="lede"></p>
+            </div>
+            <div>
+              <p class="lede">В <a href="https://homosapience.org/en/manifest">манифесте Homo Sapience</a> поставлен вопрос о присутствии человека в интернете. Проект <a href="https://hinp.org/ru/#protocol">HInP</a> добавляет правила для действий агентов. Федерации предстоит согласовать, как независимо проверять центры, на чьи подтверждения опираются сервисы.</p>
+              <p class="note">Применять HInP можно и без членства в HTF. APTOGON может участвовать на общих основаниях.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
     <footer>
-      <div class="container"><span><strong>HInP</strong> &nbsp; / &nbsp; Проект 0.1 &nbsp; · &nbsp; Декабрь 2026</span>
+      <div class="container"><span><strong>HTF</strong> &nbsp; / &nbsp; Проект 0.1 &nbsp; · &nbsp; Декабрь 2026</span>
         <div class="actions">
           <a href="https://homosapience.org/en/manifest">Homo Sapience</a>
-          <a href="../federation/ru/index.html">Федерация HTF</a>
-          <a href="../HInP-White-Paper-RU-0.1.pdf">White Paper</a>
+          <a href="https://hinp.org/ru/">Протокол HInP</a>
+          <a href="../HTF.png" download>Знак HTF · PNG</a>
           <a href="#start">Наверх</a>
         </div>
       </div>
