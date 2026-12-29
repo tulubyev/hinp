@@ -14,10 +14,18 @@ FILES = (
     "HInP.svg",
     "Inter-License.txt",
     "app.js",
+    "icon.png",
+    "icon.svg",
     "index.html",
     "inter-400.woff",
+    "inter-400.woff2",
     "inter-700.woff",
+    "inter-700.woff2",
+    "preview-en.jpg",
+    "preview-ru.jpg",
+    "robots.txt",
     "ru/index.html",
+    "sitemap.xml",
     "style.css",
 )
 BRAND = {"HInP.svg", "HInP.png"}
@@ -42,6 +50,7 @@ def main():
             archive.extractall(path.parent / DOMAIN)
         site = path.parent / DOMAIN
         pages = {p: check_site.Page(p) for p in site.rglob("*.html")}
+        check_site.check_search(site, pages)
         for page, data in pages.items():
             for link in data.urls:
                 check_site.check_link(page, link, pages, site)

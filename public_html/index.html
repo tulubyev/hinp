@@ -3,43 +3,100 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HInP · Human Internet Protocol</title>
-    <meta name="description" content="How to let an AI agent search and request a booking while you control payment. Explore the HInP colour model and read the White Paper.">
+    <title>HInP – AI agent permissions | Human Internet Protocol</title>
+    <meta name="description" content="Explore how HInP limits what an AI agent can do. Try a yacht booking, change consent, revoke a mandate and read the Human Internet Protocol White Paper.">
     <meta name="theme-color" content="#ffffff">
-    <link rel="stylesheet" href="style.css">
-    <script defer src="app.js"></script>
-  <link rel="canonical" href="https://hinp.org/">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="https://hinp.org/">
     <link rel="alternate" hreflang="en" href="https://hinp.org/">
     <link rel="alternate" hreflang="ru" href="https://hinp.org/ru/">
     <link rel="alternate" hreflang="x-default" href="https://hinp.org/">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Human Internet Protocol">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:url" content="https://hinp.org/">
+    <meta property="og:title" content="HInP – AI agent permissions | Human Internet Protocol">
+    <meta property="og:description" content="Explore how HInP limits what an AI agent can do. Try a yacht booking, change consent, revoke a mandate and read the Human Internet Protocol White Paper.">
+    <meta property="og:image" content="https://hinp.org/preview-en.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HInP lets an AI agent check prices, request consent for a booking and leave payment to you.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://hinp.org/preview-en.jpg">
+    <meta name="twitter:image:alt" content="HInP lets an AI agent check prices, request consent for a booking and leave payment to you.">
+    <link rel="preload" href="inter-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://hinp.org/#website",
+          "url": "https://hinp.org/",
+          "name": "Human Internet Protocol",
+          "alternateName": "HInP",
+          "inLanguage": [
+            "en",
+            "ru"
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://hinp.org/#webpage",
+          "url": "https://hinp.org/",
+          "name": "HInP – AI agent permissions | Human Internet Protocol",
+          "description": "Explore how HInP limits what an AI agent can do. Try a yacht booking, change consent, revoke a mandate and read the Human Internet Protocol White Paper.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://hinp.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://hinp.org/preview-en.jpg",
+            "width": 1200,
+            "height": 630
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body class="human" id="start">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="container bar">
-        <a class="logo" href="#start" aria-label="HInP · Human Internet Protocol home"><span class="lanes" aria-hidden="true"><b></b><b></b><b></b></span>HInP</a>
-        <button aria-expanded="false" aria-controls="nav" class="menu">Menu</button>
-        <nav id="nav" aria-label="Sections">
-          <a href="#demo">Demo</a>
-          <a href="#protocol">Protocol</a>
-          <a href="#origin">Origins</a>
-          <a href="#docs">Documents</a>
-          <a href="#pilot">Pilot</a>
-        </nav>
+        <div class="mast">
+          <a class="logo" href="#start" aria-label="HInP · Human Internet Protocol home"><span class="lanes" aria-hidden="true"><b></b><b></b><b></b></span>HInP</a>
+          <button aria-expanded="false" aria-controls="nav" class="menu" type="button">Menu</button>
+          <nav id="nav" aria-label="Sections">
+            <a href="#demo">Demo</a>
+            <a href="#protocol">Protocol</a>
+            <a href="#origin">Origins</a>
+            <a href="#docs">Documents</a>
+            <a href="#pilot">Pilot</a>
+          </nav>
+          <a class="lang" href="ru/" lang="ru" hreflang="ru" aria-label="RU — Русский" title="Русский">RU</a>
+        </div>
         <div class="project-links">
           <a class="cross" href="https://htf.network/">Federation · HTF</a>
           <a class="cross" href="https://homosapience.org/">Homo Sapience</a>
         </div>
-        <a class="lang" href="ru/" lang="ru" hreflang="ru" aria-label="Русский" title="Русский">RU</a>
       </div>
     </header>
     <main id="main">
       <section class="hero">
         <div class="container stage">
           <div class="intro">
-            <div class="eyebrow">Human Internet Protocol   /   Draft 0.1</div>
-            <h1>What can an<br><em>AI agent do?</em></h1>
-            <p class="lede">With HInP, a service can check what you asked a program to do. Let your agent find a yacht, ask you before booking and leave payment to you.</p>
+            <div class="eyebrow">Human Internet Protocol <span>Draft 0.1</span></div>
+            <h1>What can an <br><em>AI agent do?</em></h1>
+            <p class="lede">HInP lets you set limits for an AI agent. Let it find a yacht, require your consent to book and keep payment in your hands.</p>
             <div class="actions">
               <a class="btn" href="#demo">Try the demo</a>
               <a class="under" href="HInP-White-Paper-EN-0.1.pdf">White Paper · PDF</a>
@@ -198,6 +255,7 @@
             </div>
             <p>An agent can search for a yacht and submit one booking request up to €2,000. You must approve the booking separately. Only you can pay.</p>
           </div>
+          <noscript><p class="note">Enable JavaScript to try the interactive example. The other sections and documents are available below.</p></noscript>
           <div class="play">
             <div class="controls">
               <h3>What is the agent doing?</h3>
@@ -277,18 +335,18 @@
                 <summary>Inbound and outbound access rules</summary>
                 <p>Here the customer’s device blocks transmission of a passport. The service lets anyone view prices and requires consent to book. Either side can stop the action.</p>
                 <p>Violet identifies the agent’s role. Its booking request may receive a green, yellow or red decision.</p>
-                <div class="matrix" role="region" aria-label="Access rules by role, scroll horizontally" tabindex="0">
+                <div class="matrix" role="region" aria-label="Access rules by role" tabindex="0">
                   <table>
                     <caption>Booking service access matrix</caption>
                     <thead>
                       <tr><th scope="col">Operation</th><th scope="col">Guest</th><th scope="col">Customer</th><th scope="col">Agent</th><th scope="col">Service</th></tr>
                     </thead>
                     <tbody>
-                      <tr><th scope="row">View prices</th><td style="color:var(--green)">Allow</td><td style="color:var(--green)">Allow</td><td style="color:var(--green)">Allow</td><td style="color:var(--green)">Allow</td></tr>
-                      <tr><th scope="row">Request a booking</th><td style="color:var(--red)">Deny</td><td style="color:var(--green)">Allow</td><td style="color:var(--gold)">Review</td><td style="color:var(--red)">Deny</td></tr>
-                      <tr><th scope="row">Share contact details</th><td style="color:var(--red)">Deny</td><td style="color:var(--gold)">Review</td><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td></tr>
-                      <tr><th scope="row">Confirm payment</th><td style="color:var(--red)">Deny</td><td style="color:var(--gold)">Review</td><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td></tr>
-                      <tr><th scope="row">Update schedule</th><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td><td style="color:var(--green)">Allow</td></tr>
+                      <tr><th scope="row">View prices</th><td data-role="Guest" style="color:var(--green)">Allow</td><td data-role="Customer" style="color:var(--green)">Allow</td><td data-role="Agent" style="color:var(--green)">Allow</td><td data-role="Service" style="color:var(--green)">Allow</td></tr>
+                      <tr><th scope="row">Request a booking</th><td data-role="Guest" style="color:var(--red)">Deny</td><td data-role="Customer" style="color:var(--green)">Allow</td><td data-role="Agent" style="color:var(--gold)">Review</td><td data-role="Service" style="color:var(--red)">Deny</td></tr>
+                      <tr><th scope="row">Share contact details</th><td data-role="Guest" style="color:var(--red)">Deny</td><td data-role="Customer" style="color:var(--gold)">Review</td><td data-role="Agent" style="color:var(--red)">Deny</td><td data-role="Service" style="color:var(--red)">Deny</td></tr>
+                      <tr><th scope="row">Confirm payment</th><td data-role="Guest" style="color:var(--red)">Deny</td><td data-role="Customer" style="color:var(--gold)">Review</td><td data-role="Agent" style="color:var(--red)">Deny</td><td data-role="Service" style="color:var(--red)">Deny</td></tr>
+                      <tr><th scope="row">Update schedule</th><td data-role="Guest" style="color:var(--red)">Deny</td><td data-role="Customer" style="color:var(--red)">Deny</td><td data-role="Agent" style="color:var(--red)">Deny</td><td data-role="Service" style="color:var(--green)">Allow</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -330,7 +388,7 @@
           <div class="split">
             <div class="sticker">
               <div class="eyebrow">Developer documents</div>
-              <h2>White Paper</h2>
+              <h2>HInP White Paper</h2>
               <p class="lede">HInP architecture, access matrices and a test plan. Draft 0.1, 29 December 2026. 22 pages.</p>
               <div class="actions">
                 <a class="btn" href="HInP-White-Paper-EN-0.1.pdf">Open PDF</a>
