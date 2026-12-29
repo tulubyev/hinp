@@ -1,42 +1,42 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>HInP · Human Internet Protocol</title>
-    <meta name="description" content="Как дать агенту право искать и бронировать, сохранив контроль над оплатой. Модель цветового протокола допуска и документы HInP.">
+    <meta name="description" content="How to let an AI agent search and request a booking while you control payment. Explore the HInP colour model and read the White Paper.">
     <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="style.css">
     <script defer src="app.js"></script>
   </head>
   <body class="human" id="start">
-    <a class="skip" href="#main">К содержанию</a>
+    <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="container bar">
-        <a class="logo" href="#start" aria-label="HInP · Human Internet Protocol, начало"><span class="lanes" aria-hidden="true"><b></b><b></b><b></b></span>HInP</a>
-        <button aria-expanded="false" aria-controls="nav" class="menu">Меню</button>
-        <nav id="nav" aria-label="Разделы">
-          <a href="#demo">Демонстрация</a>
-          <a href="#protocol">Протокол</a>
-          <a href="#origin">Истоки</a>
-          <a href="#docs">Документы</a>
-          <a href="#pilot">Пилот</a>
-          <a class="onlymobile" href="federation/index.html">Федерация HTF</a>
+        <a class="logo" href="#start" aria-label="HInP · Human Internet Protocol home"><span class="lanes" aria-hidden="true"><b></b><b></b><b></b></span>HInP</a>
+        <button aria-expanded="false" aria-controls="nav" class="menu">Menu</button>
+        <nav id="nav" aria-label="Sections">
+          <a href="#demo">Demo</a>
+          <a href="#protocol">Protocol</a>
+          <a href="#origin">Origins</a>
+          <a href="#docs">Documents</a>
+          <a href="#pilot">Pilot</a>
+          <a class="onlymobile" href="federation/index.html">Federation · HTF</a>
         </nav>
-        <a class="cross" href="federation/index.html">Федерация HTF</a>
-        <a class="lang" href="en/index.html" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
+        <a class="cross" href="federation/index.html">Federation · HTF</a>
+        <a class="lang" href="ru/index.html" lang="ru" hreflang="ru" aria-label="Русский" title="Русский">RU</a>
       </div>
     </header>
     <main id="main">
       <section class="hero">
         <div class="container stage">
           <div class="intro">
-            <div class="eyebrow">Human Internet Protocol &nbsp; / &nbsp; Проект 0.1</div>
-            <h1>Что доверить<br><em>ИИ-агенту?</em></h1>
-            <p class="lede">HInP помогает сервису проверить, что человек поручил программе. Например, агенту можно разрешить поиск яхты, запросить согласие на бронь и запретить оплату.</p>
+            <div class="eyebrow">Human Internet Protocol   /   Draft 0.1</div>
+            <h1>What can an<br><em>AI agent do?</em></h1>
+            <p class="lede">With HInP, a service can check what you asked a program to do. Let your agent find a yacht, ask you before booking and leave payment to you.</p>
             <div class="actions">
-              <a class="btn" href="#demo">Попробовать пример</a>
-              <a class="under" href="HInP-White-Paper-RU-0.1.pdf">White Paper · PDF</a>
+              <a class="btn" href="#demo">Try the demo</a>
+              <a class="under" href="HInP-White-Paper-EN-0.1.pdf">White Paper · PDF</a>
             </div>
           </div>
           <div class="visual">
@@ -177,9 +177,9 @@
               <circle class="moving" r="5.6" fill="#d13150" stroke="#fff" stroke-width="2"><animateMotion path="M240 239 C325 239,302 395,418 395" dur="3.8s" begin="-2.6s" repeatCount="indefinite"/></circle>
               <circle cx="238" cy="239" r="46" fill="#104cdb" stroke="white" stroke-width="7"/><text x="238" y="247" fill="white" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="24">HInP</text>
             </svg>
-            <a href="#demo" class="route" data-example="0" style="--y:17.4%;--c:var(--green)">Узнать цену<small>Разрешено</small></a>
-            <a href="#demo" class="route" data-example="1" style="--y:50%;--c:var(--gold)">Подать заявку<small>Нужно согласие</small></a>
-            <a href="#demo" class="route" data-example="2" style="--y:82.6%;--c:var(--red)">Оплатить<small>Запрещено</small></a>
+            <a href="#demo" class="route" data-example="0" style="--y:17.4%;--c:var(--green)">Check the price<small>Allowed</small></a>
+            <a href="#demo" class="route" data-example="1" style="--y:50%;--c:var(--gold)">Request a booking<small>Consent required</small></a>
+            <a href="#demo" class="route" data-example="2" style="--y:82.6%;--c:var(--red)">Pay<small>Denied</small></a>
           </div>
         </div>
       </section>
@@ -187,36 +187,36 @@
         <div class="container">
           <div class="wide-head">
             <div>
-              <div class="eyebrow">Интерактивный пример</div>
-              <h2>Одно поручение, четыре ситуации</h2>
+              <div class="eyebrow">Interactive demo</div>
+              <h2>One mandate, four scenarios</h2>
             </div>
-            <p>Агент может искать яхту и подать одну заявку в пределах 2 000 евро. Для брони нужно отдельное согласие. Оплата исключена.</p>
+            <p>An agent can search for a yacht and submit one booking request up to €2,000. You must approve the booking separately. Only you can pay.</p>
           </div>
           <div class="play">
             <div class="controls">
-              <h3>Что делает агент?</h3>
+              <h3>What is the agent doing?</h3>
               <div class="choice" id="tasks">
-                <button aria-pressed="false">Узнаёт цену</button>
-                <button aria-pressed="true">Подаёт заявку</button>
-                <button aria-pressed="false">Платит</button>
-                <button aria-pressed="false">Ждёт ответ</button>
+                <button aria-pressed="false">Check price</button>
+                <button aria-pressed="true">Request booking</button>
+                <button aria-pressed="false">Pay</button>
+                <button aria-pressed="false">Await reply</button>
               </div>
               <div id="conditions">
                 <div id="pricing">
                   <div class="line">
-                    <label for="price">Цена аренды</label><strong id="sum">1 800 €</strong>
+                    <label for="price">Charter price</label><strong id="sum">€1,800</strong>
                   </div><input id="price" type="range" min="1000" max="3000" step="100" value="1800">
-                  <label><input type="checkbox" id="consent"><span>Я подтверждаю заявку на эту сумму</span></label>
+                  <label><input type="checkbox" id="consent"><span>I approve this request at the stated price</span></label>
                 </div>
-                <label><input type="checkbox" id="revoked"><span>Я отзываю поручение G21</span></label>
-                <label><input type="checkbox" id="expired"><span>Срок поручения истёк</span></label>
+                <label><input type="checkbox" id="revoked"><span>I revoke mandate G21</span></label>
+                <label><input type="checkbox" id="expired"><span>The mandate has expired</span></label>
               </div>
               <div id="reply" hidden>
-                <label><input type="checkbox" id="other"><span>Ответ от другого сервиса</span></label>
-                <label><input type="checkbox" id="stale"><span>Прошло больше 30 секунд</span></label>
-                <label><input type="checkbox" id="twice"><span>Один ответ уже получен</span></label>
+                <label><input type="checkbox" id="other"><span>A different service sent the reply</span></label>
+                <label><input type="checkbox" id="stale"><span>More than 30 seconds have passed</span></label>
+                <label><input type="checkbox" id="twice"><span>One reply has already arrived</span></label>
               </div>
-              <button id="reset" class="under">Вернуть исходные условия</button>
+              <button id="reset" class="under">Reset demo</button>
             </div>
             <div class="output" aria-live="polite" id="verdict"><span class="code"></span>
               <h3></h3>
@@ -224,73 +224,73 @@
               <p class="detail"></p>
             </div>
           </div>
-          <p class="note">Учебная модель. Каждый выбор показывает отдельный вариант решения. Данные остаются в браузере. Бронь и платежи не создаются.</p>
+          <p class="note">Each choice illustrates a separate decision. Your data stays in this browser. The demo cannot book a yacht or make a payment.</p>
         </div>
       </section>
       <section class="block light" id="protocol">
         <div class="container">
           <div class="split">
             <div class="sticker">
-              <div class="eyebrow">Цветовой протокол</div>
-              <h2>Кто присваивает цвет?</h2>
-              <p class="lede">HInP описывает, как принимать запросы людей, агентов и автоматических служб. Получатель проверяет полномочия и сам присваивает цвет каждому действию.</p>
+              <div class="eyebrow">The colour model</div>
+              <h2>Who assigns the colour?</h2>
+              <p class="lede">HInP describes how to handle requests from people, agents and automated services. The recipient checks the sender’s authority and assigns a colour to each action.</p>
             </div>
             <div>
               <details open>
-                <summary>Три решения получателя</summary>
-                <div class="list-row"><strong style="--fill:#008255">Зелёная</strong>
-                  <div>Сервис может выполнить разрешённое действие.</div>
+                <summary>Three decisions for the recipient</summary>
+                <div class="list-row"><strong style="--fill:#008255">Green</strong>
+                  <div>The service may carry out the permitted action.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#edaa18">Жёлтая</strong>
-                  <div>Нужно уточнение или согласие. Действие пока приостановлено.</div>
+                <div class="list-row"><strong style="--fill:#edaa18">Yellow</strong>
+                  <div>The service pauses the action until it gets clarification or consent.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#cc3144">Красная</strong>
-                  <div>Получатель отклоняет запрос и сообщает причину.</div>
+                <div class="list-row"><strong style="--fill:#cc3144">Red</strong>
+                  <div>The recipient declines the request and explains why.</div>
                 </div>
-                <p>Коды решений в демонстрации — <code>allow</code>, <code>review</code> и <code>deny</code>. Получатель вычисляет их заново для каждой операции.</p>
+                <p>The demo uses the decision codes <code>allow</code>, <code>review</code> and <code>deny</code>. The recipient evaluates each operation separately.</p>
               </details>
               <details>
-                <summary>Роли, ответы и недействительные доказательства</summary>
-                <div class="list-row"><strong style="--fill:#2159da">Синяя</strong>
-                  <div>Ответ на ожидаемый запрос. Сверяются отправитель, срок и объём.</div>
+                <summary>Roles, replies and invalid evidence</summary>
+                <div class="list-row"><strong style="--fill:#2159da">Blue</strong>
+                  <div>A reply to an outstanding request. Check the sender, time limit and size.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#7d4bb9">Фиолетовая</strong>
-                  <div>Программный агент предъявляет поручение человека.</div>
+                <div class="list-row"><strong style="--fill:#7d4bb9">Violet</strong>
+                  <div>A software agent presents a mandate from a person.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#ec7422">Оранжевая</strong>
-                  <div>Автоматическая служба действует в рамках своей роли.</div>
+                <div class="list-row"><strong style="--fill:#ec7422">Orange</strong>
+                  <div>An automated service acts within its assigned role.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#fff">Белая</strong>
-                  <div>Неизвестный источник может читать открытые данные по гостевым правилам.</div>
+                <div class="list-row"><strong style="--fill:#fff">White</strong>
+                  <div>An unknown sender may read public data under guest rules.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#101f2d">Чёрная</strong>
-                  <div>Сервис обнаружил недействительное доказательство. Это причина отказа.</div>
+                <div class="list-row"><strong style="--fill:#101f2d">Black</strong>
+                  <div>The service found invalid evidence and must refuse the request.</div>
                 </div>
               </details>
               <details>
-                <summary>Правила входа и выхода. Матрица доступа</summary>
-                <p>В этом примере устройство клиента блокирует отправку паспорта. Сервис разрешает просмотр цен всем посетителям, а для брони просит согласие. Запрет на любой стороне останавливает действие.</p>
-                <p>Фиолетовая метка сообщает о роли агента. Решение по его заявке может быть зелёным, жёлтым или красным.</p>
-                <div class="matrix" role="region" aria-label="Таблица правил по ролям с горизонтальной прокруткой" tabindex="0">
+                <summary>Inbound and outbound access rules</summary>
+                <p>Here the customer’s device blocks transmission of a passport. The service lets anyone view prices and requires consent to book. Either side can stop the action.</p>
+                <p>Violet identifies the agent’s role. Its booking request may receive a green, yellow or red decision.</p>
+                <div class="matrix" role="region" aria-label="Access rules by role, scroll horizontally" tabindex="0">
                   <table>
-                    <caption>Матрица сервиса бронирования</caption>
+                    <caption>Booking service access matrix</caption>
                     <thead>
-                      <tr><th scope="col">Операция</th><th scope="col">Гость</th><th scope="col">Клиент</th><th scope="col">Агент</th><th scope="col">Служба</th></tr>
+                      <tr><th scope="col">Operation</th><th scope="col">Guest</th><th scope="col">Customer</th><th scope="col">Agent</th><th scope="col">Service</th></tr>
                     </thead>
                     <tbody>
-                      <tr><th scope="row">Посмотреть цены</th><td style="color:var(--green)">Допуск</td><td style="color:var(--green)">Допуск</td><td style="color:var(--green)">Допуск</td><td style="color:var(--green)">Допуск</td></tr>
-                      <tr><th scope="row">Оставить заявку</th><td style="color:var(--red)">Отказ</td><td style="color:var(--green)">Допуск</td><td style="color:var(--gold)">Проверка</td><td style="color:var(--red)">Отказ</td></tr>
-                      <tr><th scope="row">Передать контакт</th><td style="color:var(--red)">Отказ</td><td style="color:var(--gold)">Проверка</td><td style="color:var(--red)">Отказ</td><td style="color:var(--red)">Отказ</td></tr>
-                      <tr><th scope="row">Подтвердить оплату</th><td style="color:var(--red)">Отказ</td><td style="color:var(--gold)">Проверка</td><td style="color:var(--red)">Отказ</td><td style="color:var(--red)">Отказ</td></tr>
-                      <tr><th scope="row">Обновить расписание</th><td style="color:var(--red)">Отказ</td><td style="color:var(--red)">Отказ</td><td style="color:var(--red)">Отказ</td><td style="color:var(--green)">Допуск</td></tr>
+                      <tr><th scope="row">View prices</th><td style="color:var(--green)">Allow</td><td style="color:var(--green)">Allow</td><td style="color:var(--green)">Allow</td><td style="color:var(--green)">Allow</td></tr>
+                      <tr><th scope="row">Request a booking</th><td style="color:var(--red)">Deny</td><td style="color:var(--green)">Allow</td><td style="color:var(--gold)">Review</td><td style="color:var(--red)">Deny</td></tr>
+                      <tr><th scope="row">Share contact details</th><td style="color:var(--red)">Deny</td><td style="color:var(--gold)">Review</td><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td></tr>
+                      <tr><th scope="row">Confirm payment</th><td style="color:var(--red)">Deny</td><td style="color:var(--gold)">Review</td><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td></tr>
+                      <tr><th scope="row">Update schedule</th><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td><td style="color:var(--green)">Allow</td></tr>
                     </tbody>
                   </table>
                 </div>
-                <p class="note">Здесь у агента есть поручение на поиск и одну заявку. Служба обновляет только своё расписание. «Проверка» означает ожидание отдельного подтверждения. Источник — <a href="HInP-White-Paper-RU-0.1.pdf#page=7">White Paper, с. 7</a>.</p>
+                <p class="note">The agent may search and submit one request. The service can update only its own schedule. Review means waiting for separate confirmation. See the <a href="HInP-White-Paper-EN-0.1.pdf#page=7">White Paper, p. 7</a>.</p>
               </details>
               <details>
-                <summary>Где проходит граница HInP</summary>
-                <p>Первая версия предполагает проверку сообщений поверх HTTPS. Маршрутизацией по-прежнему занимается IP. Проект не гарантирует доставку, уникальность человека или отсутствие автоматических клиентов.</p>
+                <summary>What HInP covers</summary>
+                <p>The first version checks messages over HTTPS. IP still handles routing. HInP cannot guarantee delivery, establish that a person has only one identity or exclude automated clients.</p>
               </details>
             </div>
           </div>
@@ -298,23 +298,23 @@
       </section>
       <section class="block" id="origin">
         <div class="container">
-          <div class="eyebrow">От Homo Sapience к Федерации</div>
-          <h2>Как связаны проекты</h2>
+          <div class="eyebrow">From Homo Sapience to the Federation</div>
+          <h2>How the projects fit together</h2>
           <div class="chain">
             <article>
-              <h3>Подтвердить участие</h3>
-              <p>Инициатива Homo Sapience началась с вопроса о присутствии человека в интернете. APTOGON предлагает проверку с помощью жеста.</p>
-              <a href="https://homosapience.org/en/manifest">Манифест Homo Sapience</a>
+              <h3>Confirm participation</h3>
+              <p>Homo Sapience began with a question about human presence online. APTOGON proposes a gesture check.</p>
+              <a href="https://homosapience.org/en/manifest">Homo Sapience manifesto</a>
             </article>
             <article>
-              <h3>Передать полномочия</h3>
-              <p>Agent Passport позволяет человеку поручить задачу программе. HInP описывает, как сервис проверяет её границы и право ответить.</p>
-              <a href="https://homosapience.org/en/agent-passport">Как устроен Agent Passport</a>
+              <h3>Delegate authority</h3>
+              <p>Agent Passport lets a person give a program a task. HInP describes how a service checks the limits of that task and the right to reply.</p>
+              <a href="https://homosapience.org/en/agent-passport">How Agent Passport works</a>
             </article>
             <article>
-              <h3>Проверить центр</h3>
-              <p>Федерация предлагает общие правила независимого аудита. Каждый сервис решает, чьё подтверждение членства он принимает.</p>
-              <a href="federation/index.html#centres">Учебный каталог Федерации</a>
+              <h3>Check the issuer</h3>
+              <p>The Federation proposes common rules for independent audits. Each service decides whose proof of membership it accepts.</p>
+              <a href="federation/index.html#centres">Explore the HTF model directory</a>
             </article>
           </div>
         </div>
@@ -323,16 +323,16 @@
         <div class="container">
           <div class="split">
             <div class="sticker">
-              <div class="eyebrow">Документация для разработчиков</div>
+              <div class="eyebrow">Developer documents</div>
               <h2>White Paper</h2>
-              <p class="lede">Архитектура HInP, матрицы допуска и программа испытаний. Проект 0.1 от 29 декабря 2026 года. 22 страницы.</p>
+              <p class="lede">HInP architecture, access matrices and a test plan. Draft 0.1, 29 December 2026. 22 pages.</p>
               <div class="actions">
-                <a class="btn" href="HInP-White-Paper-RU-0.1.pdf">Открыть PDF</a>
+                <a class="btn" href="HInP-White-Paper-EN-0.1.pdf">Open PDF</a>
               </div>
             </div>
             <div>
               <details open>
-                <summary>Пример заявки до подписания</summary>
+                <summary>Booking request before signing</summary>
                 <pre>{
   "v": 1,
   "kind": "request",
@@ -344,15 +344,15 @@
   "currency": "EUR",
   "grant_id": "G21"
 }</pre>
-                <p>Сумма указана в евроцентах. Это фрагмент примера со страницы 10. Удостоверение, подпись и согласие клиента проверяются отдельно.</p>
+                <p>The amount is in euro cents. This excerpt comes from page 10. The service checks the credential, signature and customer’s consent separately.</p>
               </details>
               <details>
-                <summary>Проверки перед исполнением</summary>
-                <p>Сервис сверяет адресата, подлинность и срок полномочий, статус отзыва и квоту. Повтор той же заявки возвращает прежний результат. Изменение стоимости требует нового согласия.</p>
+                <summary>Before acting</summary>
+                <p>The service checks the recipient, authenticity, expiry, revocation status and quota. A duplicate request returns the earlier result. A price change requires fresh consent.</p>
               </details>
               <details>
-                <summary>Обратный канал</summary>
-                <p>Клиент принимает один ответ R7 от ожидаемого сервиса в течение 30 секунд размером до 256 КиБ. Подписка на другие события требует отдельного разрешения.</p>
+                <summary>Reply channel</summary>
+                <p>The client accepts one reply to R7 from the expected service within 30 seconds, up to 256 KiB. Subscriptions to other events need separate permission.</p>
               </details>
             </div>
           </div>
@@ -362,18 +362,18 @@
         <div class="container">
           <div class="split">
             <div class="sticker">
-              <div class="eyebrow">Следующий этап</div>
-              <h2>Пилот двух доменов</h2>
-              <p class="lede">Проверьте готовность клиента и сервиса работать по общим правилам. Список можно сохранить локально.</p>
+              <div class="eyebrow">Next steps</div>
+              <h2>A two-domain pilot</h2>
+              <p class="lede">Check whether your client and service can apply the same rules. Save the checklist on your device.</p>
               <div class="actions">
-                <a class="btn" href="federation/index.html#join">Условия участия в HTF</a>
+                <a class="btn" href="federation/index.html#join">Join the HTF pilot</a>
               </div>
             </div>
             <div>
               <div class="checking" id="checks">
               </div>
               <div class="actions">
-                <button class="btn" id="save">Скачать список · TXT</button><span class="note" role="status" id="count"></span>
+                <button class="btn" id="save">Save checklist · TXT</button><span class="note" role="status" id="count"></span>
               </div>
             </div>
           </div>
@@ -381,12 +381,12 @@
       </section>
     </main>
     <footer>
-      <div class="container"><span><strong>HInP</strong> &nbsp; / &nbsp; Проект 0.1 &nbsp; · &nbsp; Декабрь 2026</span>
+      <div class="container"><span><strong>HInP</strong> / Draft 0.1 · December 2026</span>
         <div class="actions">
           <a href="https://homosapience.org/en/manifest">Homo Sapience</a>
-          <a href="federation/index.html">Федерация HTF</a>
-          <a href="HInP-White-Paper-RU-0.1.pdf">White Paper</a>
-          <a href="#start">Наверх</a>
+          <a href="federation/index.html">Federation · HTF</a>
+          <a href="HInP-White-Paper-EN-0.1.pdf">White Paper</a>
+          <a href="#start">Back to top</a>
         </div>
       </div>
     </footer>

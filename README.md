@@ -20,12 +20,12 @@ HInP описывает, как получатель решает, разреш�
 
 ## English editions
 
-[HInP](https://hinp.org/en/) and the [Human Trust Federation](https://htf.network/en/) have English editions. The language switch keeps the selected section. All demos and text downloads run in the browser.
+[HInP](https://hinp.org/) and the [Human Trust Federation](https://htf.network/) open in English by default. Russian editions are available at [hinp.org/ru/](https://hinp.org/ru/) and [htf.network/ru/](https://htf.network/ru/). The language switch keeps the selected section. All demos and text downloads run in the browser.
 
 - [White Paper 0.1](public_html/HInP-White-Paper-EN-0.1.pdf)
 - [Manifesto](public_html/federation/HTF-Manifest-EN.pdf) and [draft charter](public_html/federation/HTF-Charter-EN.pdf)
 
-Русские адреса сохранены. Новые страницы находятся в подпапках `en/` каждого сайта. Оба языка используют общие стили, шрифты и логику примеров. Проверки и упаковка охватывают четыре страницы, переходы между сайтами и документы. При размещении необходимо сохранить папку `en/` в обоих архивах.
+По умолчанию сайты открываются на английском. Русские страницы находятся в подпапках `ru/` каждого сайта. Оба языка используют общие стили, шрифты и логику примеров. Проверки и упаковка охватывают четыре страницы, переходы между сайтами и документы. При размещении необходимо сохранить папку `ru/` в обоих архивах.
 
 ## Локальный просмотр
 

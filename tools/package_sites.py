@@ -26,21 +26,21 @@ EXTRA = {
 def build(domain, output):
     source, old_path, other = SITES[domain]
     with ZipFile(output, "w", ZIP_DEFLATED) as archive:
-        for folder in ("", "en/"):
+        for folder in ("", "ru/"):
             page = folder + "index.html"
             html = (source / page).read_text(encoding="utf-8")
             target = old_path if not folder else (
-                "../federation/en/index.html" if domain == "hinp.org" else "../../en/index.html")
+                "../federation/ru/index.html" if domain == "hinp.org" else "../../ru/index.html")
             if f'href="{target}' not in html:
                 raise ValueError(f"{domain}/{page} has no links to {other}")
             html = html.replace(f'href="{target}', f'href="https://{other}/{folder}')
-            switch = "../index.html" if folder else "en/index.html"
-            alternate = "../" if folder else "en/"
+            switch = "../index.html" if folder else "ru/index.html"
+            alternate = "../" if folder else "ru/"
             html = html.replace(f'href="{switch}"', f'href="{alternate}"')
             meta = [
                 f'<link rel="canonical" href="https://{domain}/{folder}">',
-                f'<link rel="alternate" hreflang="ru" href="https://{domain}/">',
-                f'<link rel="alternate" hreflang="en" href="https://{domain}/en/">',
+                f'<link rel="alternate" hreflang="en" href="https://{domain}/">',
+                f'<link rel="alternate" hreflang="ru" href="https://{domain}/ru/">',
                 f'<link rel="alternate" hreflang="x-default" href="https://{domain}/">',
             ]
             html = html.replace("</head>", "\n    ".join(meta) + "\n  </head>")
@@ -64,11 +64,11 @@ def main():
             build(domain, path)
             with ZipFile(path) as archive:
                 if archive.testzip() or any(
-                    "/" in s and s != "en/index.html" for s in archive.namelist()
+                    "/" in s and s != "ru/index.html" for s in archive.namelist()
                 ):
                     raise ValueError(f"Bad archive for {domain}")
                 archive.extractall(base / domain)
-            for folder in ("", "en"):
+            for folder in ("", "ru"):
                 page = base / domain / folder / "index.html"
                 pages[page] = check_site.Page(page)
         for page, data in pages.items():
@@ -76,7 +76,7 @@ def main():
             for link in data.urls:
                 url = urlsplit(link)
                 if url.hostname in SITES:
-                    if url.scheme != "https" or url.path not in ("/", "/en/"):
+                    if url.scheme != "https" or url.path not in ("/", "/ru/"):
                         raise ValueError(link)
                     check_site.check_link(base / url.hostname / url.path.strip("/") / "index.html",
                                           "#" + url.fragment, pages, base)
