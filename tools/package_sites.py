@@ -1,4 +1,4 @@
-"""Build two flat hosting archives without changing the offline preview."""
+"""Build two bilingual hosting archives without changing the offline preview."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
@@ -12,25 +12,40 @@ SITES = {
     "hinp.org": (WEB, "federation/index.html", "htf.network"),
     "htf.network": (WEB / "federation", "../index.html", "hinp.org"),
 }
-COMMON = {"index.html", "app.js", "style.css", "Inter-License.txt",
+COMMON = {"app.js", "style.css", "Inter-License.txt",
           "inter-700.woff", "inter-400.woff"}
 EXTRA = {
-    "hinp.org": {"HInP-White-Paper-RU-0.1.pdf"},
+    "hinp.org": {"HInP-White-Paper-RU-0.1.pdf", "HInP-White-Paper-EN-0.1.pdf"},
     "htf.network": {"HTF.png", "HTF-Manifest-RU.pdf", "HTF-Manifest-RU.docx",
-                    "HTF-Charter-RU.pdf", "HTF-Charter-RU.docx"},
+                    "HTF-Charter-RU.pdf", "HTF-Charter-RU.docx",
+                    "HTF-Charter-EN.docx", "HTF-Charter-EN.pdf",
+                    "HTF-Manifest-EN.docx", "HTF-Manifest-EN.pdf"},
 }
 
 
 def build(domain, output):
     source, old_path, other = SITES[domain]
-    html = (source / "index.html").read_text(encoding="utf-8")
-    if old_path not in html:
-        raise ValueError(f"{domain} has no links to {other}")
-    html = html.replace(f'href="{old_path}', f'href="https://{other}/')
-    html = html.replace("</head>", f'  <link rel="canonical" href="https://{domain}/">\n  </head>')
     with ZipFile(output, "w", ZIP_DEFLATED) as archive:
-        archive.writestr("index.html", html)
-        for name in sorted((COMMON | EXTRA[domain]) - {"index.html"}):
+        for folder in ("", "ru/"):
+            page = folder + "index.html"
+            html = (source / page).read_text(encoding="utf-8")
+            target = old_path if not folder else (
+                "../federation/ru/index.html" if domain == "hinp.org" else "../../ru/index.html")
+            if f'href="{target}' not in html:
+                raise ValueError(f"{domain}/{page} has no links to {other}")
+            html = html.replace(f'href="{target}', f'href="https://{other}/{folder}')
+            switch = "../index.html" if folder else "ru/index.html"
+            alternate = "../" if folder else "ru/"
+            html = html.replace(f'href="{switch}"', f'href="{alternate}"')
+            meta = [
+                f'<link rel="canonical" href="https://{domain}/{folder}">',
+                f'<link rel="alternate" hreflang="en" href="https://{domain}/">',
+                f'<link rel="alternate" hreflang="ru" href="https://{domain}/ru/">',
+                f'<link rel="alternate" hreflang="x-default" href="https://{domain}/">',
+            ]
+            html = html.replace("</head>", "\n    ".join(meta) + "\n  </head>")
+            archive.writestr(page, html)
+        for name in sorted(COMMON | EXTRA[domain]):
             archive.write(source / name, name)
         if domain == "hinp.org":
             for name in ("HInP.svg", "HInP.png"):
@@ -48,22 +63,25 @@ def main():
             path = base / (domain + ".zip")
             build(domain, path)
             with ZipFile(path) as archive:
-                if archive.testzip() or any("/" in s for s in archive.namelist()):
+                if archive.testzip() or any(
+                    "/" in s and s != "ru/index.html" for s in archive.namelist()
+                ):
                     raise ValueError(f"Bad archive for {domain}")
                 archive.extractall(base / domain)
-            page = base / domain / "index.html"
-            pages[page] = check_site.Page(page)
+            for folder in ("", "ru"):
+                page = base / domain / folder / "index.html"
+                pages[page] = check_site.Page(page)
         for page, data in pages.items():
-            domain = page.parent.name
+            domain = page.relative_to(base).parts[0]
             for link in data.urls:
                 url = urlsplit(link)
                 if url.hostname in SITES:
-                    if url.scheme != "https" or url.path != "/":
+                    if url.scheme != "https" or url.path not in ("/", "/ru/"):
                         raise ValueError(link)
-                    check_site.check_link(base / url.hostname / "index.html",
+                    check_site.check_link(base / url.hostname / url.path.strip("/") / "index.html",
                                           "#" + url.fragment, pages, base)
                 else:
-                    check_site.check_link(page, link, pages, page.parent)
+                    check_site.check_link(page, link, pages, base / domain)
         for domain in SITES:
             name = domain + ".zip"
             (base / name).replace(dest / name)

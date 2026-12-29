@@ -58,14 +58,25 @@ def main():
         WEB / "index.html": "demo protocol origin docs pilot",
         WEB / "federation/index.html": "centres manifest rules appeal join history",
     }
+    expected.update({p.parent / "ru/index.html": ids for p, ids in expected.items()})
     for file, anchors in expected.items():
+        lang = "ru" if file.parent.name == "ru" else "en"
+        source = file.read_text(encoding="utf-8")
+        if f'<html lang="{lang}">' not in source:
+            raise ValueError(f"{file} has the wrong language")
+        if lang == "en" and re.search("[А-Яа-яЁё]", re.sub('(?:title|aria-label)="Русский"', '', source)):
+            raise ValueError(f"{file} contains untranslated text")
+        switch = "../index.html" if lang == "ru" else "ru/index.html"
+        if switch not in pages[file].urls:
+            raise ValueError(f"{file} has no language switch")
         missing = set(anchors.split()) - pages[file].ids
         if missing:
             raise ValueError(f"{file} missing sections: {missing}")
     for path, page in pages.items():
         for url in page.urls:
             check_link(path, url, pages, WEB)
-        js = (path.parent / "app.js").read_text(encoding="utf-8")
+        root = path.parent.parent if path.parent.name == "ru" else path.parent
+        js = (root / "app.js").read_text(encoding="utf-8")
         for name in re.findall(r"(?:byId|bindGroup|display|checked)\('([^']+)'", js):
             check_link(path, "#" + name, pages, WEB)
     for css in WEB.rglob("*.css"):
