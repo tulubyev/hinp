@@ -1,4 +1,4 @@
-"""Offline checks for the two static sites. Run with Python 3."""
+"""Offline checks for hinp.org. Run with Python 3."""
 import re
 import shutil
 import subprocess
@@ -54,10 +54,9 @@ def check_link(source, url, pages, root):
 
 def main():
     pages = {file: Page(file) for file in WEB.rglob("*.html")}
-    expected = {
-        WEB / "index.html": "demo protocol origin docs pilot",
-        WEB / "federation/index.html": "centres manifest rules appeal join history",
-    }
+    expected = {WEB / "index.html": "demo protocol origin docs pilot"}
+    if set(pages) != {WEB / "index.html", WEB / "ru/index.html"}:
+        raise ValueError("Expected the two published pages")
     expected.update({p.parent / "ru/index.html": ids for p, ids in expected.items()})
     for file, anchors in expected.items():
         lang = "ru" if file.parent.name == "ru" else "en"
@@ -66,7 +65,18 @@ def main():
             raise ValueError(f"{file} has the wrong language")
         if lang == "en" and re.search("[А-Яа-яЁё]", re.sub('(?:title|aria-label)="Русский"', '', source)):
             raise ValueError(f"{file} contains untranslated text")
-        switch = "../index.html" if lang == "ru" else "ru/index.html"
+        folder = "ru/" if lang == "ru" else ""
+        switch = "../" if folder else "ru/"
+        if f'<link rel="canonical" href="https://hinp.org/{folder}">' not in source:
+            raise ValueError(f"Incorrect canonical URL in {file}")
+        partner = "https://htf.network/" + folder
+        if partner not in pages[file].urls:
+            raise ValueError(f"Missing partner link in {file}")
+        for link in pages[file].urls:
+            url = urlsplit(link)
+            if url.hostname == "htf.network":
+                if link.split("#")[0] != partner or (url.fragment and url.fragment not in "centres manifest rules appeal join history".split()):
+                    raise ValueError(f"Incorrect partner link in {file}: {link}")
         if switch not in pages[file].urls:
             raise ValueError(f"{file} has no language switch")
         missing = set(anchors.split()) - pages[file].ids
