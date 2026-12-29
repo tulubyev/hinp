@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HInP · Human Internet Protocol</title>
+    <meta name="description" content="How to let an AI agent search and request a booking while you control payment. Explore the HInP colour model and read the White Paper.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="../style.css">
+    <script defer src="../app.js"></script>
+  </head>
+  <body class="human" id="start">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="container bar">
+        <a class="logo" href="#start" aria-label="HInP · Human Internet Protocol home"><span class="lanes" aria-hidden="true"><b></b><b></b><b></b></span>HInP</a>
+        <button aria-expanded="false" aria-controls="nav" class="menu">Menu</button>
+        <nav id="nav" aria-label="Sections">
+          <a href="#demo">Demo</a>
+          <a href="#protocol">Protocol</a>
+          <a href="#origin">Origins</a>
+          <a href="#docs">Documents</a>
+          <a href="#pilot">Pilot</a>
+          <a class="onlymobile" href="../federation/en/index.html">Federation · HTF</a>
+        </nav>
+        <a class="cross" href="../federation/en/index.html">Federation · HTF</a>
+        <a class="lang" href="../index.html" lang="ru" hreflang="ru" aria-label="Русский" title="Русский">RU</a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="container stage">
+          <div class="intro">
+            <div class="eyebrow">Human Internet Protocol   /   Draft 0.1</div>
+            <h1>What can an<br><em>AI agent do?</em></h1>
+            <p class="lede">With HInP, a service can check what you asked a program to do. Let your agent find a yacht, ask you before booking and leave payment to you.</p>
+            <div class="actions">
+              <a class="btn" href="#demo">Try the demo</a>
+              <a class="under" href="../HInP-White-Paper-EN-0.1.pdf">White Paper · PDF</a>
+            </div>
+          </div>
+          <div class="visual">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 640 478" fill="none"><defs><linearGradient id="wash"><stop stop-color="#517bff" stop-opacity="0"/><stop offset="1" stop-color="#1552e2"/></linearGradient></defs>
+              <path d="M0 98.3 C 64 -71.7,151 276.3, 245 229.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 104.2 C 64 -65.8,151 282.2, 245 229.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 110.1 C 64 -59.9,151 288.1, 245 230.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 116.0 C 64 -54.0,151 294.0, 245 230.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 121.9 C 64 -48.1,151 299.9, 245 231.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 127.8 C 64 -42.2,151 305.8, 245 231.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 133.7 C 64 -36.3,151 311.7, 245 231.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 139.6 C 64 -30.4,151 317.6, 245 232.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 145.5 C 64 -24.5,151 323.5, 245 232.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 151.4 C 64 -18.6,151 329.4, 245 233.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 157.3 C 64 -12.7,151 335.3, 245 233.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 163.2 C 64 -6.8,151 341.2, 245 234.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 169.1 C 64 -0.9,151 347.1, 245 234.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 175.0 C 64 5.0,151 353.0, 245 234.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 180.9 C 64 10.9,151 358.9, 245 235.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 186.8 C 64 16.8,151 364.8, 245 235.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 192.7 C 64 22.7,151 370.7, 245 236.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 198.6 C 64 28.6,151 376.6, 245 236.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 204.5 C 64 34.5,151 382.5, 245 236.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 210.4 C 64 40.4,151 388.4, 245 237.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 216.3 C 64 46.3,151 394.3, 245 237.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 222.2 C 64 52.2,151 400.2, 245 238.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 228.1 C 64 58.1,151 406.1, 245 238.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 234.0 C 64 64.0,151 412.0, 245 239.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 239.9 C 64 69.9,151 417.9, 245 239.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 245.8 C 64 75.8,151 423.8, 245 239.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 251.7 C 64 81.7,151 429.7, 245 240.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 257.6 C 64 87.6,151 435.6, 245 240.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 263.5 C 64 93.5,151 441.5, 245 241.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 269.4 C 64 99.4,151 447.4, 245 241.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 275.3 C 64 105.3,151 453.3, 245 241.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 281.2 C 64 111.2,151 459.2, 245 242.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 287.1 C 64 117.1,151 465.1, 245 242.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 293.0 C 64 123.0,151 471.0, 245 243.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 298.9 C 64 128.9,151 476.9, 245 243.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 304.8 C 64 134.8,151 482.8, 245 244.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 310.7 C 64 140.7,151 488.7, 245 244.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 316.6 C 64 146.6,151 494.6, 245 244.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 322.5 C 64 152.5,151 500.5, 245 245.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 328.4 C 64 158.4,151 506.4, 245 245.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 334.3 C 64 164.3,151 512.3, 245 246.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 340.2 C 64 170.2,151 518.2, 245 246.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 346.1 C 64 176.1,151 524.1, 245 247.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 352.0 C 64 182.0,151 530.0, 245 247.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 357.9 C 64 187.9,151 535.9, 245 247.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 363.8 C 64 193.8,151 541.8, 245 248.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <path d="M0 369.7 C 64 199.7,151 547.7, 245 248.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
+              <circle cx="238" cy="239" r="57" stroke="#3b66b4" stroke-opacity=".23" stroke-dasharray="3 5"/>
+              <circle cx="238" cy="239" r="86" stroke="#3b66b4" stroke-opacity=".23" stroke-dasharray="3 5"/>
+              <circle cx="238" cy="239" r="109" stroke="#3b66b4" stroke-opacity=".23" stroke-dasharray="3 5"/>
+              <path d="M240 232.4 C325 186.2,302 155,419 79.88" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 232.95 C325 190.6,302 149,419 80.14" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 233.5 C325 195.0,302 143,419 80.4" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 234.05 C325 199.4,302 137,419 80.66" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 234.6 C325 203.8,302 131,419 80.92" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 235.15 C325 208.2,302 125,419 81.18" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 235.7 C325 212.6,302 119,419 81.44" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 236.25 C325 217.0,302 113,419 81.7" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 236.8 C325 221.4,302 107,419 81.96" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 237.35 C325 225.8,302 101,419 82.22" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 237.9 C325 230.2,302 95,419 82.48" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 238.45 C325 234.6,302 89,419 82.74" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 239.0 C325 239.0,302 83,419 83.0" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 239.55 C325 243.4,302 77,419 83.26" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 240.1 C325 247.8,302 71,419 83.52" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 240.65 C325 252.2,302 65,419 83.78" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 241.2 C325 256.6,302 59,419 84.04" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 241.75 C325 261.0,302 53,419 84.3" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 242.3 C325 265.4,302 47,419 84.56" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 242.85 C325 269.8,302 41,419 84.82" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 243.4 C325 274.2,302 35,419 85.08" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 243.95 C325 278.6,302 29,419 85.34" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 244.5 C325 283.0,302 23,419 85.6" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 245.05 C325 287.4,302 17,419 85.86" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 245.6 C325 291.8,302 11,419 86.12" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
+              <circle cx="418" cy="83" r="15" fill="white" stroke="#008769" stroke-width="2"/>
+              <circle cx="418" cy="83" r="8" fill="#008769"/>
+              <circle class="moving" r="5.6" fill="#008769" stroke="#fff" stroke-width="2"><animateMotion path="M240 239 C325 239,302 83,418 83" dur="3.8s" begin="-0.0s" repeatCount="indefinite"/></circle>
+              <path d="M240 232.4 C325 186.2,302 311,419 235.88" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 232.95 C325 190.6,302 305,419 236.14" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 233.5 C325 195.0,302 299,419 236.4" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 234.05 C325 199.4,302 293,419 236.66" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 234.6 C325 203.8,302 287,419 236.92" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 235.15 C325 208.2,302 281,419 237.18" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 235.7 C325 212.6,302 275,419 237.44" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 236.25 C325 217.0,302 269,419 237.7" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 236.8 C325 221.4,302 263,419 237.96" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 237.35 C325 225.8,302 257,419 238.22" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 237.9 C325 230.2,302 251,419 238.48" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 238.45 C325 234.6,302 245,419 238.74" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 239.0 C325 239.0,302 239,419 239.0" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 239.55 C325 243.4,302 233,419 239.26" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 240.1 C325 247.8,302 227,419 239.52" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 240.65 C325 252.2,302 221,419 239.78" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 241.2 C325 256.6,302 215,419 240.04" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 241.75 C325 261.0,302 209,419 240.3" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 242.3 C325 265.4,302 203,419 240.56" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 242.85 C325 269.8,302 197,419 240.82" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 243.4 C325 274.2,302 191,419 241.08" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 243.95 C325 278.6,302 185,419 241.34" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 244.5 C325 283.0,302 179,419 241.6" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 245.05 C325 287.4,302 173,419 241.86" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 245.6 C325 291.8,302 167,419 242.12" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
+              <circle cx="418" cy="239" r="15" fill="white" stroke="#da8806" stroke-width="2"/>
+              <circle cx="418" cy="239" r="8" fill="#da8806"/>
+              <circle class="moving" r="5.6" fill="#da8806" stroke="#fff" stroke-width="2"><animateMotion path="M240 239 C325 239,302 239,418 239" dur="3.8s" begin="-1.3s" repeatCount="indefinite"/></circle>
+              <path d="M240 232.4 C325 186.2,302 467,419 391.88" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 232.95 C325 190.6,302 461,419 392.14" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 233.5 C325 195.0,302 455,419 392.4" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 234.05 C325 199.4,302 449,419 392.66" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 234.6 C325 203.8,302 443,419 392.92" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 235.15 C325 208.2,302 437,419 393.18" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 235.7 C325 212.6,302 431,419 393.44" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 236.25 C325 217.0,302 425,419 393.7" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 236.8 C325 221.4,302 419,419 393.96" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 237.35 C325 225.8,302 413,419 394.22" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 237.9 C325 230.2,302 407,419 394.48" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 238.45 C325 234.6,302 401,419 394.74" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 239.0 C325 239.0,302 395,419 395.0" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 239.55 C325 243.4,302 389,419 395.26" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 240.1 C325 247.8,302 383,419 395.52" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 240.65 C325 252.2,302 377,419 395.78" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 241.2 C325 256.6,302 371,419 396.04" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 241.75 C325 261.0,302 365,419 396.3" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 242.3 C325 265.4,302 359,419 396.56" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 242.85 C325 269.8,302 353,419 396.82" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 243.4 C325 274.2,302 347,419 397.08" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 243.95 C325 278.6,302 341,419 397.34" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 244.5 C325 283.0,302 335,419 397.6" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 245.05 C325 287.4,302 329,419 397.86" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <path d="M240 245.6 C325 291.8,302 323,419 398.12" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
+              <circle cx="418" cy="395" r="15" fill="white" stroke="#d13150" stroke-width="2"/>
+              <circle cx="418" cy="395" r="8" fill="#d13150"/>
+              <circle class="moving" r="5.6" fill="#d13150" stroke="#fff" stroke-width="2"><animateMotion path="M240 239 C325 239,302 395,418 395" dur="3.8s" begin="-2.6s" repeatCount="indefinite"/></circle>
+              <circle cx="238" cy="239" r="46" fill="#104cdb" stroke="white" stroke-width="7"/><text x="238" y="247" fill="white" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="24">HInP</text>
+            </svg>
+            <a href="#demo" class="route" data-example="0" style="--y:17.4%;--c:var(--green)">Check the price<small>Allowed</small></a>
+            <a href="#demo" class="route" data-example="1" style="--y:50%;--c:var(--gold)">Request a booking<small>Consent required</small></a>
+            <a href="#demo" class="route" data-example="2" style="--y:82.6%;--c:var(--red)">Pay<small>Denied</small></a>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="demo">
+        <div class="container">
+          <div class="wide-head">
+            <div>
+              <div class="eyebrow">Interactive demo</div>
+              <h2>One mandate, four scenarios</h2>
+            </div>
+            <p>An agent can search for a yacht and submit one booking request up to €2,000. You must approve the booking separately. Only you can pay.</p>
+          </div>
+          <div class="play">
+            <div class="controls">
+              <h3>What is the agent doing?</h3>
+              <div class="choice" id="tasks">
+                <button aria-pressed="false">Check price</button>
+                <button aria-pressed="true">Request booking</button>
+                <button aria-pressed="false">Pay</button>
+                <button aria-pressed="false">Await reply</button>
+              </div>
+              <div id="conditions">
+                <div id="pricing">
+                  <div class="line">
+                    <label for="price">Charter price</label><strong id="sum">€1,800</strong>
+                  </div><input id="price" type="range" min="1000" max="3000" step="100" value="1800">
+                  <label><input type="checkbox" id="consent"><span>I approve this request at the stated price</span></label>
+                </div>
+                <label><input type="checkbox" id="revoked"><span>I revoke mandate G21</span></label>
+                <label><input type="checkbox" id="expired"><span>The mandate has expired</span></label>
+              </div>
+              <div id="reply" hidden>
+                <label><input type="checkbox" id="other"><span>A different service sent the reply</span></label>
+                <label><input type="checkbox" id="stale"><span>More than 30 seconds have passed</span></label>
+                <label><input type="checkbox" id="twice"><span>One reply has already arrived</span></label>
+              </div>
+              <button id="reset" class="under">Reset demo</button>
+            </div>
+            <div class="output" aria-live="polite" id="verdict"><span class="code"></span>
+              <h3></h3>
+              <p></p>
+              <p class="detail"></p>
+            </div>
+          </div>
+          <p class="note">Each choice illustrates a separate decision. Your data stays in this browser. The demo cannot book a yacht or make a payment.</p>
+        </div>
+      </section>
+      <section class="block light" id="protocol">
+        <div class="container">
+          <div class="split">
+            <div class="sticker">
+              <div class="eyebrow">The colour model</div>
+              <h2>Who assigns the colour?</h2>
+              <p class="lede">HInP describes how to handle requests from people, agents and automated services. The recipient checks the sender’s authority and assigns a colour to each action.</p>
+            </div>
+            <div>
+              <details open>
+                <summary>Three decisions for the recipient</summary>
+                <div class="list-row"><strong style="--fill:#008255">Green</strong>
+                  <div>The service may carry out the permitted action.</div>
+                </div>
+                <div class="list-row"><strong style="--fill:#edaa18">Yellow</strong>
+                  <div>The service pauses the action until it gets clarification or consent.</div>
+                </div>
+                <div class="list-row"><strong style="--fill:#cc3144">Red</strong>
+                  <div>The recipient declines the request and explains why.</div>
+                </div>
+                <p>The demo uses the decision codes <code>allow</code>, <code>review</code> and <code>deny</code>. The recipient evaluates each operation separately.</p>
+              </details>
+              <details>
+                <summary>Roles, replies and invalid evidence</summary>
+                <div class="list-row"><strong style="--fill:#2159da">Blue</strong>
+                  <div>A reply to an outstanding request. Check the sender, time limit and size.</div>
+                </div>
+                <div class="list-row"><strong style="--fill:#7d4bb9">Violet</strong>
+                  <div>A software agent presents a mandate from a person.</div>
+                </div>
+                <div class="list-row"><strong style="--fill:#ec7422">Orange</strong>
+                  <div>An automated service acts within its assigned role.</div>
+                </div>
+                <div class="list-row"><strong style="--fill:#fff">White</strong>
+                  <div>An unknown sender may read public data under guest rules.</div>
+                </div>
+                <div class="list-row"><strong style="--fill:#101f2d">Black</strong>
+                  <div>The service found invalid evidence and must refuse the request.</div>
+                </div>
+              </details>
+              <details>
+                <summary>Inbound and outbound access rules</summary>
+                <p>Here the customer’s device blocks transmission of a passport. The service lets anyone view prices and requires consent to book. Either side can stop the action.</p>
+                <p>Violet identifies the agent’s role. Its booking request may receive a green, yellow or red decision.</p>
+                <div class="matrix" role="region" aria-label="Access rules by role, scroll horizontally" tabindex="0">
+                  <table>
+                    <caption>Booking service access matrix</caption>
+                    <thead>
+                      <tr><th scope="col">Operation</th><th scope="col">Guest</th><th scope="col">Customer</th><th scope="col">Agent</th><th scope="col">Service</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">View prices</th><td style="color:var(--green)">Allow</td><td style="color:var(--green)">Allow</td><td style="color:var(--green)">Allow</td><td style="color:var(--green)">Allow</td></tr>
+                      <tr><th scope="row">Request a booking</th><td style="color:var(--red)">Deny</td><td style="color:var(--green)">Allow</td><td style="color:var(--gold)">Review</td><td style="color:var(--red)">Deny</td></tr>
+                      <tr><th scope="row">Share contact details</th><td style="color:var(--red)">Deny</td><td style="color:var(--gold)">Review</td><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td></tr>
+                      <tr><th scope="row">Confirm payment</th><td style="color:var(--red)">Deny</td><td style="color:var(--gold)">Review</td><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td></tr>
+                      <tr><th scope="row">Update schedule</th><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td><td style="color:var(--red)">Deny</td><td style="color:var(--green)">Allow</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="note">The agent may search and submit one request. The service can update only its own schedule. Review means waiting for separate confirmation. See the <a href="../HInP-White-Paper-EN-0.1.pdf#page=7">White Paper, p. 7</a>.</p>
+              </details>
+              <details>
+                <summary>What HInP covers</summary>
+                <p>The first version checks messages over HTTPS. IP still handles routing. HInP cannot guarantee delivery, establish that a person has only one identity or exclude automated clients.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="origin">
+        <div class="container">
+          <div class="eyebrow">From Homo Sapience to the Federation</div>
+          <h2>How the projects fit together</h2>
+          <div class="chain">
+            <article>
+              <h3>Confirm participation</h3>
+              <p>Homo Sapience began with a question about human presence online. APTOGON proposes a gesture check.</p>
+              <a href="https://homosapience.org/en/manifest">Homo Sapience manifesto</a>
+            </article>
+            <article>
+              <h3>Delegate authority</h3>
+              <p>Agent Passport lets a person give a program a task. HInP describes how a service checks the limits of that task and the right to reply.</p>
+              <a href="https://homosapience.org/en/agent-passport">How Agent Passport works</a>
+            </article>
+            <article>
+              <h3>Check the issuer</h3>
+              <p>The Federation proposes common rules for independent audits. Each service decides whose proof of membership it accepts.</p>
+              <a href="../federation/en/index.html#centres">Explore the HTF model directory</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="block dark" id="docs">
+        <div class="container">
+          <div class="split">
+            <div class="sticker">
+              <div class="eyebrow">Developer documents</div>
+              <h2>White Paper</h2>
+              <p class="lede">HInP architecture, access matrices and a test plan. Draft 0.1, 29 December 2026. 22 pages.</p>
+              <div class="actions">
+                <a class="btn" href="../HInP-White-Paper-EN-0.1.pdf">Open PDF</a>
+              </div>
+            </div>
+            <div>
+              <details open>
+                <summary>Booking request before signing</summary>
+                <pre>{
+  "v": 1,
+  "kind": "request",
+  "id": "B9",
+  "aud": "https://charter.example",
+  "object": "yacht-17",
+  "action": "booking.request",
+  "amount_minor": 180000,
+  "currency": "EUR",
+  "grant_id": "G21"
+}</pre>
+                <p>The amount is in euro cents. This excerpt comes from page 10. The service checks the credential, signature and customer’s consent separately.</p>
+              </details>
+              <details>
+                <summary>Before acting</summary>
+                <p>The service checks the recipient, authenticity, expiry, revocation status and quota. A duplicate request returns the earlier result. A price change requires fresh consent.</p>
+              </details>
+              <details>
+                <summary>Reply channel</summary>
+                <p>The client accepts one reply to R7 from the expected service within 30 seconds, up to 256 KiB. Subscriptions to other events need separate permission.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="pilot">
+        <div class="container">
+          <div class="split">
+            <div class="sticker">
+              <div class="eyebrow">Next steps</div>
+              <h2>A two-domain pilot</h2>
+              <p class="lede">Check whether your client and service can apply the same rules. Save the checklist on your device.</p>
+              <div class="actions">
+                <a class="btn" href="../federation/en/index.html#join">Join the HTF pilot</a>
+              </div>
+            </div>
+            <div>
+              <div class="checking" id="checks">
+              </div>
+              <div class="actions">
+                <button class="btn" id="save">Save checklist · TXT</button><span class="note" role="status" id="count"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container"><span><strong>HInP</strong> / Draft 0.1 · December 2026</span>
+        <div class="actions">
+          <a href="https://homosapience.org/en/manifest">Homo Sapience</a>
+          <a href="../federation/en/index.html">Federation · HTF</a>
+          <a href="../HInP-White-Paper-EN-0.1.pdf">White Paper</a>
+          <a href="#start">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

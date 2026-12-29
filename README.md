@@ -18,6 +18,15 @@ HInP описывает, как получатель решает, разреш�
 
 Это статические демонстрации. Они работают в браузере с вымышленными данными. Удостоверения не выдаются, подписи не проверяются, обращения не отправляются. Устав предложен для обсуждения добровольного пилота. Юрисдикция и правовая форма остаются открытыми.
 
+## English editions
+
+[HInP](https://hinp.org/en/) and the [Human Trust Federation](https://htf.network/en/) have English editions. The language switch keeps the selected section. All demos and text downloads run in the browser.
+
+- [White Paper 0.1](public_html/HInP-White-Paper-EN-0.1.pdf)
+- [Manifesto](public_html/federation/HTF-Manifest-EN.pdf) and [draft charter](public_html/federation/HTF-Charter-EN.pdf)
+
+Русские адреса сохранены. Новые страницы находятся в подпапках `en/` каждого сайта. Оба языка используют общие стили, шрифты и логику примеров. Проверки и упаковка охватывают четыре страницы, переходы между сайтами и документы. При размещении необходимо сохранить папку `en/` в обоих архивах.
+
 ## Локальный просмотр
 
 Откройте `public_html/index.html` в браузере. Для проверки адресов как на хостинге выполните из корня проекта команду с Python 3.
