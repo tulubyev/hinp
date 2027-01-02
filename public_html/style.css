@@ -231,15 +231,6 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   *{transition:none!important;animation:none!important}
   .moving{display:none}
 }
-/* Make the three outcomes large enough to tap, including the labels by the diagram. */
-
-:lang(en) .route{line-height:1.25}
-@media(max-width:760px){
-
-}
-@media(max-width:520px){
-
-}
 /* Human Only decision explorer */
 .intro h1{line-height:1.04}
 .intro h1 em{display:block}
@@ -374,4 +365,4 @@ h2{max-width:22ch}
   #cases strong,#cases small{overflow-wrap:anywhere}
 }
 @media(max-width:380px){.members{font-size:.88rem}.route-title small{font-size:.71rem}.zone{padding:15px}.route-title strong{font-size:1.18rem}}
-@media(scripting:none){.netlayout,.board,.toolbar,.composer,.bridge,#visibility,.gateway-note,#checks,#save,#count{display:none}.gate:after{content:"Mixed";background:var(--ink);color:white;padding:6px 12px;border-radius:20px}}
+@media(scripting:none){.netlayout,.board,.toolbar,.play,.bridge,#visibility,.gateway-note,#checks,#save,#count{display:none}.gate:after{content:"Mixed";background:var(--ink);color:white;padding:6px 12px;border-radius:20px}}
