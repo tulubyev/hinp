@@ -113,7 +113,7 @@ def check_search(root, pages):
 
 def main():
     pages = {file: Page(file) for file in WEB.rglob("*.html")}
-    expected = {WEB / "index.html": "demo protocol origin docs pilot"}
+    expected = {WEB / "index.html": "network demo privacy comment pilot protocol project docs origin delegation"}
     if set(pages) != {WEB / "index.html", WEB / "ru/index.html"}:
         raise ValueError("Expected the two published pages")
     expected.update({p.parent / "ru/index.html": ids for p, ids in expected.items()})

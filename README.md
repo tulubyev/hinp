@@ -2,7 +2,12 @@
 
 [English](https://hinp.org/) · [Русский](https://hinp.org/ru/) · [Homo Sapience](https://homosapience.org/)
 
-На сайте можно проверить, как поручение, согласие и отзыв меняют решение о действии агента. [Демонстрация](https://hinp.org/#demo) · [White Paper EN](public_html/HInP-White-Paper-EN-0.1.pdf) · [White Paper RU](public_html/HInP-White-Paper-RU-0.1.pdf).
+Главный сценарий HInP — общение людей под псевдонимом. Шлюз Mixed пропускает отдельные запросы и уведомления между двумя логическими сетями. Делегирование остаётся отдельной возможностью без доступа в Human Only.
+
+[Модель сети](https://hinp.org/#network) · [Решения получателя](https://hinp.org/#demo) · [Приватность](https://hinp.org/#privacy) · [Комментарий](https://hinp.org/#comment)
+
+Проект 0.2 для обсуждения — [полный текст на русском](public_html/HInP-White-Paper-RU-0.2-draft.pdf) и [обзор на английском](public_html/HInP-White-Paper-EN-0.2-brief.pdf).
+Архив 0.1 — [EN](public_html/HInP-White-Paper-EN-0.1.pdf) и [RU](public_html/HInP-White-Paper-RU-0.1.pdf).
 
 [Федерация центров доверия](https://htf.network/) описывает полномочия центров и порядок обжалования. [Общая карта сайтов](docs/HInP-HTF-Site-Map-RU.pdf) сохранена как исторический документ.
 

@@ -8,6 +8,9 @@ import check_site
 ROOT = check_site.ROOT
 DOMAIN = "hinp.org"
 FILES = (
+    "HInP-White-Paper-RU-0.2-draft.pdf",
+    "HInP-White-Paper-EN-0.2-brief.pdf",
+    "policy.js",
     "HInP-White-Paper-EN-0.1.pdf",
     "HInP-White-Paper-RU-0.1.pdf",
     "HInP.png",
