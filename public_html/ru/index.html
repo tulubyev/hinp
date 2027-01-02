@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HInP – полномочия ИИ-агентов | Human Internet Protocol</title>
-    <meta name="description" content="Как ограничить полномочия ИИ-агента с помощью HInP? Попробуйте бронирование яхты, дайте или отзовите согласие и изучите протокол в White Paper.">
+    <title>HInP – Интернет для людей | Human Internet Protocol</title>
+    <meta name="description" content="Как общаться под псевдонимом в сети людей? Проверьте, как HInP отделяет личную связь от ботов, ИИ-агентов и устройств IoT и какие данные нужны для участия.">
     <meta name="theme-color" content="#ffffff">
     <meta name="robots" content="max-image-preview:large">
     <link rel="canonical" href="https://hinp.org/ru/">
@@ -19,18 +19,19 @@
     <meta property="og:locale" content="ru_RU">
     <meta property="og:locale:alternate" content="en_GB">
     <meta property="og:url" content="https://hinp.org/ru/">
-    <meta property="og:title" content="HInP – полномочия ИИ-агентов | Human Internet Protocol">
-    <meta property="og:description" content="Как ограничить полномочия ИИ-агента с помощью HInP? Попробуйте бронирование яхты, дайте или отзовите согласие и изучите протокол в White Paper.">
+    <meta property="og:title" content="HInP – Интернет для людей | Human Internet Protocol">
+    <meta property="og:description" content="Как общаться под псевдонимом в сети людей? Проверьте, как HInP отделяет личную связь от ботов, ИИ-агентов и устройств IoT и какие данные нужны для участия.">
     <meta property="og:image" content="https://hinp.org/preview-ru.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="По правилам HInP агент может узнать цену, запросить согласие на бронь и оставить оплату клиенту.">
+    <meta property="og:image:alt" content="Интернет для людей. Созданный людьми. Две сети и шлюз под вашим контролем.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://hinp.org/preview-ru.jpg">
-    <meta name="twitter:image:alt" content="По правилам HInP агент может узнать цену, запросить согласие на бронь и оставить оплату клиенту.">
+    <meta name="twitter:image:alt" content="Интернет для людей. Созданный людьми. Две сети и шлюз под вашим контролем.">
     <link rel="preload" href="../inter-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../style.css">
+    <script defer src="../policy.js"></script>
     <script defer src="../app.js"></script>
     <script type="application/ld+json">
     {
@@ -51,8 +52,8 @@
           "@type": "WebPage",
           "@id": "https://hinp.org/ru/#webpage",
           "url": "https://hinp.org/ru/",
-          "name": "HInP – полномочия ИИ-агентов | Human Internet Protocol",
-          "description": "Как ограничить полномочия ИИ-агента с помощью HInP? Попробуйте бронирование яхты, дайте или отзовите согласие и изучите протокол в White Paper.",
+          "name": "HInP – Интернет для людей | Human Internet Protocol",
+          "description": "Как общаться под псевдонимом в сети людей? Проверьте, как HInP отделяет личную связь от ботов, ИИ-агентов и устройств IoT и какие данные нужны для участия.",
           "inLanguage": "ru",
           "isPartOf": {
             "@id": "https://hinp.org/#website"
@@ -76,11 +77,11 @@
           <a class="logo" href="#start" aria-label="HInP · Human Internet Protocol, начало"><span class="lanes" aria-hidden="true"><b></b><b></b><b></b></span>HInP</a>
           <button aria-expanded="false" aria-controls="nav" class="menu" type="button">Меню</button>
           <nav id="nav" aria-label="Разделы">
-            <a href="#demo">Демонстрация</a>
-            <a href="#protocol">Протокол</a>
-            <a href="#origin">Истоки</a>
-            <a href="#docs">Документы</a>
-            <a href="#pilot">Пилот</a>
+            <a href="#network">Сети</a>
+            <a href="#demo">Доступ</a>
+            <a href="#privacy">Приватность</a>
+            <a href="#project">Проект</a>
+            <a href="#docs">White Paper</a>
           </nav>
           <a class="lang" href="../" lang="en" hreflang="en" aria-label="EN — English" title="English">EN</a>
         </div>
@@ -94,155 +95,61 @@
       <section class="hero">
         <div class="container stage">
           <div class="intro">
-            <div class="eyebrow">Human Internet Protocol <span>Проект 0.1</span></div>
-            <h1>Что доверить <br><em>ИИ-агенту?</em></h1>
-            <p class="lede">С HInP вы решаете, что может сделать ИИ&#8209;агент. Он сам найдёт яхту, запросит согласие на бронь и оставит оплату за вами.</p>
+            <div class="eyebrow">Human Internet Protocol <span>Проект 0.2</span></div>
+            <h1>Интернет для людей. <em>Созданный людьми.</em></h1>
+            <p class="lede">Вы решаете, кто может с вами связаться. В режиме «Только люди» можно общаться под псевдонимом. Боты, ИИ-агенты и устройства IoT работают в отдельной сети. Вы выбираете, какие уведомления получать.</p>
             <div class="actions">
-              <a class="btn" href="#demo">Попробовать пример</a>
-              <a class="under" href="../HInP-White-Paper-RU-0.1.pdf">White Paper · PDF</a>
+              <a class="btn" href="#demo" data-example="0">Проверить режим «Только люди»</a>
+              <a class="under" href="#docs">White Paper 0.2</a>
             </div>
           </div>
-          <div class="visual">
-            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 640 478" fill="none"><defs><linearGradient id="wash"><stop stop-color="#517bff" stop-opacity="0"/><stop offset="1" stop-color="#1552e2"/></linearGradient></defs>
-              <path d="M0 98.3 C 64 -71.7,151 276.3, 245 229.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 104.2 C 64 -65.8,151 282.2, 245 229.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 110.1 C 64 -59.9,151 288.1, 245 230.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 116.0 C 64 -54.0,151 294.0, 245 230.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 121.9 C 64 -48.1,151 299.9, 245 231.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 127.8 C 64 -42.2,151 305.8, 245 231.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 133.7 C 64 -36.3,151 311.7, 245 231.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 139.6 C 64 -30.4,151 317.6, 245 232.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 145.5 C 64 -24.5,151 323.5, 245 232.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 151.4 C 64 -18.6,151 329.4, 245 233.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 157.3 C 64 -12.7,151 335.3, 245 233.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 163.2 C 64 -6.8,151 341.2, 245 234.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 169.1 C 64 -0.9,151 347.1, 245 234.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 175.0 C 64 5.0,151 353.0, 245 234.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 180.9 C 64 10.9,151 358.9, 245 235.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 186.8 C 64 16.8,151 364.8, 245 235.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 192.7 C 64 22.7,151 370.7, 245 236.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 198.6 C 64 28.6,151 376.6, 245 236.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 204.5 C 64 34.5,151 382.5, 245 236.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 210.4 C 64 40.4,151 388.4, 245 237.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 216.3 C 64 46.3,151 394.3, 245 237.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 222.2 C 64 52.2,151 400.2, 245 238.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 228.1 C 64 58.1,151 406.1, 245 238.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 234.0 C 64 64.0,151 412.0, 245 239.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 239.9 C 64 69.9,151 417.9, 245 239.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 245.8 C 64 75.8,151 423.8, 245 239.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 251.7 C 64 81.7,151 429.7, 245 240.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 257.6 C 64 87.6,151 435.6, 245 240.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 263.5 C 64 93.5,151 441.5, 245 241.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 269.4 C 64 99.4,151 447.4, 245 241.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 275.3 C 64 105.3,151 453.3, 245 241.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 281.2 C 64 111.2,151 459.2, 245 242.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 287.1 C 64 117.1,151 465.1, 245 242.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 293.0 C 64 123.0,151 471.0, 245 243.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 298.9 C 64 128.9,151 476.9, 245 243.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 304.8 C 64 134.8,151 482.8, 245 244.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 310.7 C 64 140.7,151 488.7, 245 244.5" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 316.6 C 64 146.6,151 494.6, 245 244.9" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 322.5 C 64 152.5,151 500.5, 245 245.3" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 328.4 C 64 158.4,151 506.4, 245 245.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 334.3 C 64 164.3,151 512.3, 245 246.1" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 340.2 C 64 170.2,151 518.2, 245 246.6" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 346.1 C 64 176.1,151 524.1, 245 247.0" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 352.0 C 64 182.0,151 530.0, 245 247.4" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 357.9 C 64 187.9,151 535.9, 245 247.8" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 363.8 C 64 193.8,151 541.8, 245 248.2" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <path d="M0 369.7 C 64 199.7,151 547.7, 245 248.7" stroke="url(#wash)" stroke-width="1.25" opacity=".8"/>
-              <circle cx="238" cy="239" r="57" stroke="#3b66b4" stroke-opacity=".23" stroke-dasharray="3 5"/>
-              <circle cx="238" cy="239" r="86" stroke="#3b66b4" stroke-opacity=".23" stroke-dasharray="3 5"/>
-              <circle cx="238" cy="239" r="109" stroke="#3b66b4" stroke-opacity=".23" stroke-dasharray="3 5"/>
-              <path d="M240 232.4 C325 186.2,302 155,419 79.88" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 232.95 C325 190.6,302 149,419 80.14" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 233.5 C325 195.0,302 143,419 80.4" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.05 C325 199.4,302 137,419 80.66" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.6 C325 203.8,302 131,419 80.92" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.15 C325 208.2,302 125,419 81.18" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.7 C325 212.6,302 119,419 81.44" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.25 C325 217.0,302 113,419 81.7" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.8 C325 221.4,302 107,419 81.96" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.35 C325 225.8,302 101,419 82.22" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.9 C325 230.2,302 95,419 82.48" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 238.45 C325 234.6,302 89,419 82.74" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.0 C325 239.0,302 83,419 83.0" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.55 C325 243.4,302 77,419 83.26" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.1 C325 247.8,302 71,419 83.52" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.65 C325 252.2,302 65,419 83.78" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.2 C325 256.6,302 59,419 84.04" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.75 C325 261.0,302 53,419 84.3" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.3 C325 265.4,302 47,419 84.56" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.85 C325 269.8,302 41,419 84.82" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.4 C325 274.2,302 35,419 85.08" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.95 C325 278.6,302 29,419 85.34" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 244.5 C325 283.0,302 23,419 85.6" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.05 C325 287.4,302 17,419 85.86" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.6 C325 291.8,302 11,419 86.12" stroke="#008769" stroke-opacity=".68" stroke-width="1.25"/>
-              <circle cx="418" cy="83" r="15" fill="white" stroke="#008769" stroke-width="2"/>
-              <circle cx="418" cy="83" r="8" fill="#008769"/>
-              <circle class="moving" r="5.6" fill="#008769" stroke="#fff" stroke-width="2"><animateMotion path="M240 239 C325 239,302 83,418 83" dur="3.8s" begin="-0.0s" repeatCount="indefinite"/></circle>
-              <path d="M240 232.4 C325 186.2,302 311,419 235.88" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 232.95 C325 190.6,302 305,419 236.14" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 233.5 C325 195.0,302 299,419 236.4" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.05 C325 199.4,302 293,419 236.66" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.6 C325 203.8,302 287,419 236.92" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.15 C325 208.2,302 281,419 237.18" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.7 C325 212.6,302 275,419 237.44" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.25 C325 217.0,302 269,419 237.7" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.8 C325 221.4,302 263,419 237.96" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.35 C325 225.8,302 257,419 238.22" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.9 C325 230.2,302 251,419 238.48" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 238.45 C325 234.6,302 245,419 238.74" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.0 C325 239.0,302 239,419 239.0" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.55 C325 243.4,302 233,419 239.26" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.1 C325 247.8,302 227,419 239.52" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.65 C325 252.2,302 221,419 239.78" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.2 C325 256.6,302 215,419 240.04" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.75 C325 261.0,302 209,419 240.3" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.3 C325 265.4,302 203,419 240.56" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.85 C325 269.8,302 197,419 240.82" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.4 C325 274.2,302 191,419 241.08" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.95 C325 278.6,302 185,419 241.34" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 244.5 C325 283.0,302 179,419 241.6" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.05 C325 287.4,302 173,419 241.86" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.6 C325 291.8,302 167,419 242.12" stroke="#da8806" stroke-opacity=".68" stroke-width="1.25"/>
-              <circle cx="418" cy="239" r="15" fill="white" stroke="#da8806" stroke-width="2"/>
-              <circle cx="418" cy="239" r="8" fill="#da8806"/>
-              <circle class="moving" r="5.6" fill="#da8806" stroke="#fff" stroke-width="2"><animateMotion path="M240 239 C325 239,302 239,418 239" dur="3.8s" begin="-1.3s" repeatCount="indefinite"/></circle>
-              <path d="M240 232.4 C325 186.2,302 467,419 391.88" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 232.95 C325 190.6,302 461,419 392.14" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 233.5 C325 195.0,302 455,419 392.4" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.05 C325 199.4,302 449,419 392.66" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 234.6 C325 203.8,302 443,419 392.92" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.15 C325 208.2,302 437,419 393.18" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 235.7 C325 212.6,302 431,419 393.44" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.25 C325 217.0,302 425,419 393.7" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 236.8 C325 221.4,302 419,419 393.96" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.35 C325 225.8,302 413,419 394.22" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 237.9 C325 230.2,302 407,419 394.48" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 238.45 C325 234.6,302 401,419 394.74" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.0 C325 239.0,302 395,419 395.0" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 239.55 C325 243.4,302 389,419 395.26" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.1 C325 247.8,302 383,419 395.52" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 240.65 C325 252.2,302 377,419 395.78" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.2 C325 256.6,302 371,419 396.04" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 241.75 C325 261.0,302 365,419 396.3" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.3 C325 265.4,302 359,419 396.56" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 242.85 C325 269.8,302 353,419 396.82" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.4 C325 274.2,302 347,419 397.08" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 243.95 C325 278.6,302 341,419 397.34" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 244.5 C325 283.0,302 335,419 397.6" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.05 C325 287.4,302 329,419 397.86" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <path d="M240 245.6 C325 291.8,302 323,419 398.12" stroke="#d13150" stroke-opacity=".68" stroke-width="1.25"/>
-              <circle cx="418" cy="395" r="15" fill="white" stroke="#d13150" stroke-width="2"/>
-              <circle cx="418" cy="395" r="8" fill="#d13150"/>
-              <circle class="moving" r="5.6" fill="#d13150" stroke="#fff" stroke-width="2"><animateMotion path="M240 239 C325 239,302 395,418 395" dur="3.8s" begin="-2.6s" repeatCount="indefinite"/></circle>
-              <circle cx="238" cy="239" r="46" fill="#104cdb" stroke="white" stroke-width="7"/><text x="238" y="247" fill="white" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="24">HInP</text>
-            </svg>
-            <a href="#demo" class="route" data-example="0" style="--y:17.4%;--c:var(--green)">Узнать цену<small>Разрешено</small></a>
-            <a href="#demo" class="route" data-example="1" style="--y:50%;--c:var(--gold)">Подать заявку<small>Нужно согласие</small></a>
-            <a href="#demo" class="route" data-example="2" style="--y:82.6%;--c:var(--red)">Оплатить<small>Запрещено</small></a>
+          <div class="twins">
+            <div class="zone people">
+              <div class="route-title"><strong>Интернет людей</strong><small>Human Only</small></div>
+              <div class="members"><span>Анна</span><i aria-hidden="true"></i><span>Борис</span></div>
+            </div>
+            <div class="gate">
+              <button type="button" class="bridge" id="gate" aria-pressed="true" aria-controls="netRows" disabled>
+                <span class="lever" aria-hidden="true"></span>Шлюз Mixed
+                <span id="gateLabel">Вкл.</span>
+              </button>
+            </div>
+            <div class="zone machines">
+              <div class="route-title"><strong>Интернет машин</strong><small>Machine</small></div>
+              <div class="members"><span>Датчик</span><i aria-hidden="true"></i><span>Контроллер</span></div>
+            </div>
+            <div class="gateway-note"><span id="gateFeedback" role="status">Модель двух сетей с независимыми адресами.</span> <a href="#network">Все маршруты</a></div>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="network">
+        <div class="container">
+          <div class="wide-head">
+            <div>
+              <div class="eyebrow">Сетевой эксперимент</div>
+              <h2>Что произойдёт без шлюза?</h2>
+            </div>
+            <p>
+              В этой модели отключите Mixed. Внутренние связи обеих сетей должны сохраниться. Прямой вызов человека машиной всегда закрыт.
+            </p>
+          </div>
+          <noscript>Для эксперимента нужен JavaScript.</noscript>
+          <div class="netlayout">
+            <div class="netprefs controls">
+              <h3>Правила связи</h3>
+              <label><input id="netOn" type="checkbox" checked /><span>Шлюз Mixed включён</span></label>
+              <label><input id="netInvite" type="checkbox" checked /><span>Борис разрешил звонок Анны</span></label>
+              <label><input id="netCommand" type="checkbox" checked /><span>Разрешить запрос температуры</span></label>
+              <label><input id="netAlert" type="checkbox" checked /><span>Подписаться на сигнал протечки</span></label>
+              <label><input id="netFresh" type="checkbox" checked /><span>Подтверждение Анны актуально</span></label>
+              <button class="under" id="netRestore">Восстановить настройки</button>
+            </div>
+            <div id="netRows" aria-live="polite"></div>
+          </div>
+          <div class="netfoot">
+            <strong>Один смартфон, две сети</strong> Звонок использует личный сеанс. Фоновая синхронизация работает отдельно с машинными
+            правами. По одному адресу устройства нельзя установить инициатора. Это локальная имитация правил, без маршрутизации реального
+            трафика.
           </div>
         </div>
       </section>
@@ -250,206 +157,413 @@
         <div class="container">
           <div class="wide-head">
             <div>
-              <div class="eyebrow">Интерактивный пример</div>
-              <h2>Одно поручение, четыре ситуации</h2>
+              <div class="eyebrow">Профили сервисов</div>
+              <h2>Какие запросы пройдут?</h2>
             </div>
-            <p>Агент может искать яхту и подать одну заявку в пределах 2 000 евро. Для брони нужно отдельное согласие. Оплата исключена.</p>
+            <p>
+              Выберите профиль сервиса и нажмите на обращение. Этот пример работает независимо от переключателей сетевого эксперимента. Все
+              подтверждения вымышлены.
+            </p>
           </div>
-          <noscript><p class="note">Для интерактивного примера включите JavaScript. Остальные разделы и документы доступны ниже.</p></noscript>
-          <div class="play">
-            <div class="controls">
-              <h3>Что делает агент?</h3>
-              <div class="choice" id="tasks">
-                <button aria-pressed="false">Узнаёт цену</button>
-                <button aria-pressed="true">Подаёт заявку</button>
-                <button aria-pressed="false">Платит</button>
-                <button aria-pressed="false">Ждёт ответ</button>
-              </div>
-              <div id="conditions">
-                <div id="pricing">
-                  <div class="line">
-                    <label for="price">Цена аренды</label><strong id="sum">1 800 €</strong>
-                  </div><input id="price" type="range" min="1000" max="3000" step="100" value="1800">
-                  <label><input type="checkbox" id="consent"><span>Я подтверждаю заявку на эту сумму</span></label>
-                </div>
-                <label><input type="checkbox" id="revoked"><span>Я отзываю поручение G21</span></label>
-                <label><input type="checkbox" id="expired"><span>Срок поручения истёк</span></label>
-              </div>
-              <div id="reply" hidden>
-                <label><input type="checkbox" id="other"><span>Ответ от другого сервиса</span></label>
-                <label><input type="checkbox" id="stale"><span>Прошло больше 30 секунд</span></label>
-                <label><input type="checkbox" id="twice"><span>Один ответ уже получен</span></label>
-              </div>
-              <button id="reset" class="under">Вернуть исходные условия</button>
+          <noscript>Для примера включите JavaScript.</noscript>
+          <div class="toolbar">
+            <div class="choice" id="profiles">
+              <button type="button" aria-pressed="true">Только люди</button>
+              <button type="button" aria-pressed="false">Смешанный</button>
+              <button type="button" aria-pressed="false">Машины</button>
             </div>
-            <div class="output" aria-live="polite" id="verdict"><span class="code"></span>
+            <strong id="score" role="status"></strong>
+          </div>
+          <div class="board">
+            <div id="cases" role="group" aria-label="Обращения"></div>
+            <div class="inspector" id="inspect">
+              <div id="explanation" class="output" aria-live="polite">
+                <span class="code"></span>
+                <h3></h3>
+                <p></p>
+                <p class="detail"></p>
+              </div>
+              <div class="controls" id="settings">
+                <a class="go-back" href="#demo">К списку обращений</a>
+                <div id="mixedOptions" hidden>
+                  <h3>Разрешить участие</h3>
+                  <label><input type="checkbox" id="permit-agent" /><span>ИИ-агента</span></label>
+                  <label><input type="checkbox" id="permit-bot" /><span>Бота</span></label>
+                  <label><input type="checkbox" id="permit-crawler" /><span>Поискового робота</span></label>
+                  <label><input type="checkbox" id="permit-service" /><span>Автослужбы</span></label>
+                </div>
+                <div id="machineOptions" hidden>
+                  <label><input type="checkbox" id="includePeople" /><span>Управление человеком через шлюз</span></label>
+                </div>
+                <h3>Изменить условия</h3>
+                <label><input type="checkbox" id="reuse" /><span>Повторить первое подтверждение</span></label>
+                <label><input type="checkbox" id="alter" /><span>Изменить первое сообщение после подтверждения</span></label>
+                <label><input type="checkbox" id="withdraw" /><span>Отозвать поручение агента</span></label>
+                <label><input type="checkbox" id="blockSend" /><span>Запретить все исходящие запросы</span></label>
+                <button class="under" id="clearCases">Сбросить условия</button>
+              </div>
+            </div>
+          </div>
+          <p class="note">
+            Режим «Только люди» регулирует участие. Доставка и модерация работают с отдельными правами. Публичные страницы по-прежнему можно
+            индексировать.
+          </p>
+          <div class="actions">
+            <a href="#comment">Проверить отправку комментария</a>
+            <a href="#pilot">Посмотреть план испытаний</a>
+          </div>
+        </div>
+      </section>
+      <section class="block light" id="privacy">
+        <div class="container split">
+          <div>
+            <div class="eyebrow">Приватность по умолчанию</div>
+            <h2>Разговор под псевдонимом</h2>
+            <p class="lede">
+              Анна пишет в двух сообществах под разными именами. Каждому достаточно подтверждения, что она сама отправила этот комментарий.
+              Её второй псевдоним остаётся её делом.
+            </p>
+            <div class="actions"><a href="https://htf.network/ru/#centres">Что вправе подтвердить центр?</a></div>
+          </div>
+          <div class="choices">
+            <h3>Кому виден результат?</h3>
+            <p>Предлагаем начинать в режиме Shielded. Для публичного значка в выбранном профиле нужно отдельное согласие.</p>
+            <div class="choice" id="visibility" role="group" aria-label="Пример выбора публичности">
+              <button type="button" aria-pressed="true">Shielded</button>
+              <button type="button" aria-pressed="false">Public</button>
+            </div>
+            <p class="privacy-out" id="visibilityResult" role="status">
+              Получатель видит подтверждение для этого действия. Общий идентификатор и публичный значок не нужны.
+            </p>
+            <p class="note">Локальный пример без регистрации. В обоих режимах агенту закрыт доступ в личную беседу.</p>
+            <details>
+              <summary>Как раскрыть меньше данных</summary>
+              <p>
+                APTOGON оценивает вероятность участия человека по ритму и характеру жеста. Успешная проверка сама по себе не доказывает
+                личность, авторство или уникальность избирателя. Важно знать, какие данные покинут устройство, кто их получит и на какой
+                срок.
+              </p>
+              <p>
+                Можно предложить способ без биометрии, локальную сверку на устройстве или очную проверку права голоса в местном центре.
+                Поиск по биометрической базе требует отдельной цели и явного согласия. Любой метод может ошибиться.
+              </p>
+              <p>
+                При отказе от метода приостанавливается только действие, для которого нужно подтверждение. Можно сменить метод или оспорить
+                решение. <a href="https://homosapience.org/en/privacy">Обработка данных в APTOGON · EN</a>
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="comment">
+        <div class="container">
+          <div class="wide-head">
+            <div>
+              <div class="eyebrow">Human Comments / Локальный пример</div>
+              <h2>Одна проверка — одна публикация</h2>
+            </div>
+            <p>
+              Попробуйте отправить, изменить или повторить один комментарий в режиме «Только люди». Проверка условная. Текст остаётся в этом
+              окне.
+            </p>
+          </div>
+          <div class="play composer">
+            <div class="controls">
+              <h3>Что вы отправляете?</h3>
+              <label for="thread">Обсуждение</label>
+              <select id="thread">
+                <option>Встреча в субботу</option>
+                <option>Планы на воскресенье</option>
+              </select>
+              <label for="draft">Комментарий</label>
+              <textarea maxlength="500" rows="3" id="draft">Встретимся в полдень?</textarea>
+              <label><input id="automate" type="checkbox" />Поручить публикацию моему ИИ-агенту</label>
+              <div class="actions">
+                <button id="confirm" class="btn ghost">Смоделировать проверку</button>
+              <button id="post" class="btn">Отправить</button>
+              </div>
+              <button id="resetPost" class="under">Очистить пример</button>
+            </div>
+            <div class="output" aria-live="polite" id="posted">
+              <span class="code"></span>
               <h3></h3>
               <p></p>
               <p class="detail"></p>
             </div>
           </div>
-          <p class="note">Учебная модель. Каждый выбор показывает отдельный вариант решения. Данные остаются в браузере. Бронь и платежи не создаются.</p>
+          <div id="threadView"></div>
+          <p class="note">
+            Переводчик может помочь подготовить сообщение. Человек проверяет результат и сам отправляет его. Здесь проверяется действие
+            отправки. Авторство текста остаётся за пределами модели.
+          </p>
         </div>
       </section>
-      <section class="block light" id="protocol">
+      <section class="block light" id="pilot">
+        <div class="container">
+          <div class="eyebrow">Пилотная программа</div>
+          <h2>Приложения сети людей</h2>
+          <div class="chain">
+            <article>
+              <h3>Human Chat</h3>
+              <p>Пригласите человека на звонок. Проверьте, продолжится ли разговор после отключения шлюза в машинную сеть.</p>
+            </article>
+            <article>
+              <h3>Human Comments</h3>
+              <p>Подтвердите текст и ветку обсуждения. После правки или переноса комментария потребуется новое подтверждение.</p>
+            </article>
+            <article>
+              <h3>Human Voting</h3>
+              <p>
+                Проверьте право голоса и исключите повтор в рамках опроса. Уникальность билета сама по себе не доказывает уникальность
+                человека.
+              </p>
+            </article>
+          </div>
+          <div class="split pilot-plan">
+            <div>
+              <h3>Измеряем оба вида ошибок</h3>
+              <p>
+                Сравним с теми же задачами без фильтра доли пропущенных ботов и отклонённых людей, повторные проверки и задержку. Сначала
+                проверим звонок между людьми при независимой передаче телеметрии. Полевых результатов пока нет.
+              </p>
+              <a href="#project">Направления работ</a>
+            </div>
+            <div>
+              <div class="checking" id="checks"></div>
+              <div class="actions"><button id="save" class="btn">Скачать план · TXT</button><span id="count" role="status"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="protocol">
         <div class="container">
           <div class="split">
             <div class="sticker">
               <div class="eyebrow">Цветовой протокол</div>
               <h2>Кто присваивает цвет?</h2>
-              <p class="lede">HInP описывает, как принимать запросы людей, агентов и автоматических служб. Получатель проверяет полномочия и сам присваивает цвет каждому действию.</p>
+              <p class="lede">
+                Отправитель может остановить сообщение на устройстве. Получатель проверяет каждое действие отдельно. По одной проверке
+                аккаунта нельзя установить, кто отправил сообщение.
+              </p>
             </div>
             <div>
               <details open>
                 <summary>Три решения получателя</summary>
-                <div class="list-row"><strong style="--fill:#008255">Зелёная</strong>
+                <div class="list-row">
+                  <strong style="--fill: #008255">Зелёная</strong>
                   <div>Сервис может выполнить разрешённое действие.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#edaa18">Жёлтая</strong>
+                <div class="list-row">
+                  <strong style="--fill: #edaa18">Жёлтая</strong>
                   <div>Нужно уточнение или согласие. Действие пока приостановлено.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#cc3144">Красная</strong>
+                <div class="list-row">
+                  <strong style="--fill: #cc3144">Красная</strong>
                   <div>Получатель отклоняет запрос и сообщает причину.</div>
                 </div>
-                <p>Коды решений в демонстрации — <code>allow</code>, <code>review</code> и <code>deny</code>. Получатель вычисляет их заново для каждой операции.</p>
+                <p>
+                  Коды решений в демонстрации — <code>allow</code>, <code>review</code> и <code>deny</code>. Получатель вычисляет их заново
+                  для каждой операции.
+                </p>
               </details>
               <details>
                 <summary>Роли, ответы и недействительные доказательства</summary>
-                <div class="list-row"><strong style="--fill:#2159da">Синяя</strong>
+                <div class="list-row">
+                  <strong style="--fill: #2159da">Синяя</strong>
                   <div>Ответ на ожидаемый запрос. Сверяются отправитель, срок и объём.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#7d4bb9">Фиолетовая</strong>
+                <div class="list-row">
+                  <strong style="--fill: #7d4bb9">Фиолетовая</strong>
                   <div>Программный агент предъявляет поручение человека.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#ec7422">Оранжевая</strong>
+                <div class="list-row">
+                  <strong style="--fill: #ec7422">Оранжевая</strong>
                   <div>Автоматическая служба действует в рамках своей роли.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#fff">Белая</strong>
+                <div class="list-row">
+                  <strong style="--fill: #fff">Белая</strong>
                   <div>Неизвестный источник может читать открытые данные по гостевым правилам.</div>
                 </div>
-                <div class="list-row"><strong style="--fill:#101f2d">Чёрная</strong>
+                <div class="list-row">
+                  <strong style="--fill: #101f2d">Чёрная</strong>
                   <div>Сервис обнаружил недействительное доказательство. Это причина отказа.</div>
                 </div>
               </details>
               <details>
-                <summary>Матрица доступа по ролям</summary>
-                <p>В этом примере устройство клиента блокирует отправку паспорта. Сервис разрешает просмотр цен всем посетителям, а для брони просит согласие. Запрет на любой стороне останавливает действие.</p>
-                <p>Фиолетовая метка сообщает о роли агента. Решение по его заявке может быть зелёным, жёлтым или красным.</p>
-                <div class="matrix" role="region" aria-label="Правила доступа по ролям" tabindex="0">
-                  <table>
-                    <caption>Матрица сервиса бронирования</caption>
-                    <thead>
-                      <tr><th scope="col">Операция</th><th scope="col">Гость</th><th scope="col">Клиент</th><th scope="col">Агент</th><th scope="col">Служба</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><th scope="row">Посмотреть цены</th><td data-role="Гость" style="color:var(--green)">Допуск</td><td data-role="Клиент" style="color:var(--green)">Допуск</td><td data-role="Агент" style="color:var(--green)">Допуск</td><td data-role="Служба" style="color:var(--green)">Допуск</td></tr>
-                      <tr><th scope="row">Оставить заявку</th><td data-role="Гость" style="color:var(--red)">Отказ</td><td data-role="Клиент" style="color:var(--green)">Допуск</td><td data-role="Агент" style="color:var(--gold)">Проверка</td><td data-role="Служба" style="color:var(--red)">Отказ</td></tr>
-                      <tr><th scope="row">Передать контакт</th><td data-role="Гость" style="color:var(--red)">Отказ</td><td data-role="Клиент" style="color:var(--gold)">Проверка</td><td data-role="Агент" style="color:var(--red)">Отказ</td><td data-role="Служба" style="color:var(--red)">Отказ</td></tr>
-                      <tr><th scope="row">Подтвердить оплату</th><td data-role="Гость" style="color:var(--red)">Отказ</td><td data-role="Клиент" style="color:var(--gold)">Проверка</td><td data-role="Агент" style="color:var(--red)">Отказ</td><td data-role="Служба" style="color:var(--red)">Отказ</td></tr>
-                      <tr><th scope="row">Обновить расписание</th><td data-role="Гость" style="color:var(--red)">Отказ</td><td data-role="Клиент" style="color:var(--red)">Отказ</td><td data-role="Агент" style="color:var(--red)">Отказ</td><td data-role="Служба" style="color:var(--green)">Допуск</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p class="note">Здесь у агента есть поручение на поиск и одну заявку. Служба обновляет только своё расписание. «Проверка» означает ожидание отдельного подтверждения. Источник — <a href="../HInP-White-Paper-RU-0.1.pdf#page=7">White Paper, с. 7</a>.</p>
+                <summary>Четыре разных факта</summary>
+                <p>
+                  Прошлая проверка, присутствие сейчас, подтверждение конкретного действия и делегирование различаются. Даже в присутствии
+                  владельца агент остаётся агентом.
+                </p>
               </details>
               <details>
-                <summary>Где проходит граница HInP</summary>
-                <p>Первая версия предполагает проверку сообщений поверх HTTPS. Маршрутизацией по-прежнему занимается IP. Проект не гарантирует доставку, уникальность человека или отсутствие автоматических клиентов.</p>
+                <summary>Три режима</summary>
+                <p>
+                  «Только люди» требует прямого участия человека. Mixed разрешает отдельные операции через шлюз. Машинная сеть принимает
+                  людей только через разрешённые функции управления. Пользователь вправе сузить допуск сообщества.
+                </p>
               </details>
+              <details>
+                <summary>Пределы модели</summary>
+                <p>
+                  Первый эксперимент планируется поверх IP. Модель не устанавливает авторство текста, не гарантирует обнаружение всех
+                  скрытых ботов и не доказывает уникальность человека.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="block light" id="project">
+        <div class="container">
+          <div class="eyebrow">Единый проект</div>
+          <h2>Кто определяет правила?</h2>
+          <div class="roles">
+            <article>
+              <div class="eyebrow">01 &nbsp; / &nbsp; Homo Sapience</div>
+              <h3>Свобода высказывания</h3>
+              <p>Человек может выбрать общение только с людьми и использовать разные псевдонимы в разных сообществах.</p>
+            </article>
+            <article>
+              <div class="eyebrow">02 &nbsp; / &nbsp; HInP</div>
+              <h3>Правила связи</h3>
+              <p>Отправитель может остановить запрос. Получатель проверяет его до открытия личного сеанса.</p>
+            </article>
+            <article>
+              <div class="eyebrow">03 &nbsp; / &nbsp; APTOGON</div>
+              <h3>Проверка участия</h3>
+              <p>
+                Предлагаем испытать этот открытый протокол наряду с независимыми альтернативами. Сравним ошибки, доступность и объём
+                раскрытых данных.
+              </p>
+            </article>
+            <article>
+              <div class="eyebrow">04 &nbsp; / &nbsp; HTF</div>
+              <h3>Проверка центров доверия</h3>
+              <p>Независимые эксперты оценивают, что вправе удостоверить каждый центр, на какой срок и как оспорить ошибку.</p>
+            </article>
+            <article>
+              <div class="eyebrow">05 &nbsp; / &nbsp; Agent Passport</div>
+              <h3>Пределы поручения</h3>
+              <p>Человек может дать и отозвать поручение. Агент всегда сохраняет роль программы.</p>
+            </article>
+            <article>
+              <div class="eyebrow">06 &nbsp; / &nbsp; Приложения</div>
+              <h3>Сценарии общения</h3>
+              <p>Начнём со звонка. Затем проверим публикацию в конкретной ветке и право участия в отдельном голосовании.</p>
+            </article>
+            <article class="nettask">
+              <div class="eyebrow">07 &nbsp; / &nbsp; Сетевые узлы</div>
+              <h3>Связь двух независимых доменов</h3>
+              <p>
+                Предлагаем провести эксперимент поверх IP. После отключения Mixed должны сохраниться и личный звонок, и передача показаний
+                датчика контроллеру.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="block dark" id="docs">
+        <div class="container split">
+          <div>
+            <div class="eyebrow">Проект для обсуждения · Январь 2027</div>
+            <h2>HInP White Paper 0.2</h2>
+            <p class="lede">
+              Две логические сети поверх IP, личные адреса по приглашению и явное разрешение на обмен с машинами. Это проект пилота.
+              Способность выявлять скрытую автоматизацию ещё предстоит проверить независимо.
+            </p>
+          </div>
+          <div>
+            <div class="actions">
+              <a class="btn" href="../HInP-White-Paper-RU-0.2-draft.pdf" hreflang="ru">Полный текст на русском · PDF</a>
+              <a class="btn" href="../HInP-White-Paper-EN-0.2-brief.pdf" hreflang="en">Обзор на английском · PDF</a>
+            </div>
+            <p class="note">Выбор способа проверки описан на страницах 5–7, план испытаний на страницах 15–16.</p>
+            <div class="actions">
+              <b>Архив · 0.1</b>
+              <a href="../HInP-White-Paper-EN-0.1.pdf">EN · PDF</a>
+              <a href="../HInP-White-Paper-RU-0.1.pdf">RU · PDF</a>
             </div>
           </div>
         </div>
       </section>
       <section class="block" id="origin">
         <div class="container">
-          <div class="eyebrow">От Homo Sapience к Федерации</div>
-          <h2>Как связаны проекты</h2>
-          <div class="chain">
-            <article>
-              <h3>Подтвердить участие</h3>
-              <p>Инициатива Homo Sapience началась с вопроса о присутствии человека в интернете. APTOGON предлагает проверку с помощью жеста.</p>
-              <a href="https://homosapience.org/en/manifest">Манифест Homo Sapience</a>
-            </article>
-            <article>
-              <h3>Передать полномочия</h3>
-              <p>Agent Passport позволяет человеку поручить задачу программе. HInP описывает, как сервис проверяет её границы и право ответить.</p>
-              <a href="https://homosapience.org/en/agent-passport">Как устроен Agent Passport</a>
-            </article>
-            <article>
-              <h3>Проверить центр</h3>
-              <p>Федерация предлагает общие правила независимого аудита. Каждый сервис решает, чьё подтверждение членства он принимает.</p>
-              <a href="https://htf.network/ru/#centres">Учебный каталог Федерации</a>
-            </article>
+          <div class="eyebrow">Homo Sapience / HInP / HTF</div>
+          <h2>Откуда возникла идея?</h2>
+          <p class="lede">
+            Манифест Homo Sapience связывает защиту от ботов с возможностью общаться анонимно. HTF предлагает правила признания центров
+            доверия. Каждый домен решает, чьи подтверждения принимать. Получатель выбирает, кто может с ним связаться.
+          </p>
+          <div class="actions">
+            <a href="https://htf.network/ru/#centres">Центры доверия</a>
+            <a href="https://homosapience.org/en/manifest">Манифест Homo Sapience · EN</a>
           </div>
         </div>
       </section>
-      <section class="block dark" id="docs">
+      <section class="block" id="delegation">
         <div class="container">
-          <div class="split">
-            <div class="sticker">
-              <div class="eyebrow">Документация для разработчиков</div>
-              <h2>HInP White Paper</h2>
-              <p class="lede">Архитектура HInP, матрицы допуска и программа испытаний. Проект 0.1 от 29 декабря 2026 года. 22 страницы.</p>
-              <div class="actions">
-                <a class="btn" href="../HInP-White-Paper-RU-0.1.pdf">Открыть PDF</a>
+          <details>
+            <summary>Agent Passport · делегирование в смешанном режиме</summary>
+            <p>
+              Поручение даёт программе право на отдельную операцию. Оно никогда не открывает доступ в режим «Только люди».
+              <a href="https://homosapience.org/en/agent-passport">Agent Passport</a>
+            </p>
+            <div class="wide-head">
+              <div>
+                <div class="eyebrow">Интерактивный пример</div>
+                <h2>Одно поручение, четыре ситуации</h2>
+              </div>
+              <p>
+                Агент может искать яхту и подать одну заявку в пределах 2 000 евро. Для брони нужно отдельное согласие. Оплата исключена.
+              </p>
+            </div>
+            <noscript><p class="note">Для интерактивного примера включите JavaScript. Документы доступны выше.</p></noscript>
+            <div class="play">
+              <div class="controls">
+                <h3>Что делает агент?</h3>
+                <div class="choice" id="tasks">
+                  <button aria-pressed="false">Узнаёт цену</button>
+                  <button aria-pressed="true">Подаёт заявку</button>
+                  <button aria-pressed="false">Платит</button>
+                  <button aria-pressed="false">Ждёт ответ</button>
+                </div>
+                <div id="conditions">
+                  <div id="pricing">
+                    <div class="line"><label for="price">Цена аренды</label><strong id="sum">1 800 €</strong></div>
+                    <input id="price" type="range" min="1000" max="3000" step="100" value="1800" />
+                    <label><input type="checkbox" id="consent" /><span>Я подтверждаю заявку на эту сумму</span></label>
+                  </div>
+                  <label><input type="checkbox" id="revoked" /><span>Я отзываю поручение G21</span></label>
+                  <label><input type="checkbox" id="expired" /><span>Срок поручения истёк</span></label>
+                </div>
+                <div id="reply" hidden>
+                  <label><input type="checkbox" id="other" /><span>Ответ от другого сервиса</span></label>
+                  <label><input type="checkbox" id="stale" /><span>Прошло больше 30 секунд</span></label>
+                  <label><input type="checkbox" id="twice" /><span>Один ответ уже получен</span></label>
+                </div>
+                <button id="reset" class="under">Вернуть исходные условия</button>
+              </div>
+              <div class="output" aria-live="polite" id="verdict">
+                <span class="code"></span>
+                <h3></h3>
+                <p></p>
+                <p class="detail"></p>
               </div>
             </div>
-            <div>
-              <details open>
-                <summary>Пример заявки до подписания</summary>
-                <pre>{
-  "v": 1,
-  "kind": "request",
-  "id": "B9",
-  "aud": "https://charter.example",
-  "object": "yacht-17",
-  "action": "booking.request",
-  "amount_minor": 180000,
-  "currency": "EUR",
-  "grant_id": "G21"
-}</pre>
-                <p>Сумма указана в евроцентах. Это фрагмент примера со страницы 10. Удостоверение, подпись и согласие клиента проверяются отдельно.</p>
-              </details>
-              <details>
-                <summary>Проверки перед исполнением</summary>
-                <p>Сервис сверяет адресата, подлинность и срок полномочий, статус отзыва и квоту. Повтор той же заявки возвращает прежний результат. Изменение стоимости требует нового согласия.</p>
-              </details>
-              <details>
-                <summary>Обратный канал</summary>
-                <p>Клиент принимает один ответ R7 от ожидаемого сервиса в течение 30 секунд размером до 256 КиБ. Подписка на другие события требует отдельного разрешения.</p>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="block" id="pilot">
-        <div class="container">
-          <div class="split">
-            <div class="sticker">
-              <div class="eyebrow">Следующий этап</div>
-              <h2>Пилот двух доменов</h2>
-              <p class="lede">Проверьте готовность клиента и сервиса работать по общим правилам. Список можно сохранить локально.</p>
-              <div class="actions">
-                <a class="btn" href="https://htf.network/ru/#join">Условия участия в HTF</a>
-              </div>
-            </div>
-            <div>
-              <div class="checking" id="checks">
-              </div>
-              <div class="actions">
-                <button class="btn" id="save">Скачать список · TXT</button><span class="note" role="status" id="count"></span>
-              </div>
-            </div>
-          </div>
+            <p class="note">
+              Учебная модель. Каждый выбор показывает отдельный вариант решения. Данные остаются в браузере. Бронь и платежи не создаются.
+            </p>
+          </details>
         </div>
       </section>
     </main>
     <footer>
-      <div class="container"><span><strong>HInP</strong> &nbsp; / &nbsp; Проект 0.1 &nbsp; · &nbsp; Декабрь 2026</span>
+      <div class="container"><span><strong>HInP</strong> &nbsp; / &nbsp; Проект для обсуждения &nbsp; · &nbsp; Январь 2027</span>
         <div class="actions">
           <a href="https://homosapience.org/en/manifest">Homo Sapience</a>
           <a href="https://htf.network/ru/">Федерация HTF</a>
-          <a href="../HInP-White-Paper-RU-0.1.pdf">White Paper</a>
+          <a href="#docs">White Paper 0.2</a>
           <a href="#start">Наверх</a>
         </div>
       </div>
